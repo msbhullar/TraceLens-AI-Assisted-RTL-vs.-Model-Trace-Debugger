@@ -89,3 +89,9 @@ class TestSyntheticGenerator:
         assert len(suite) == 10
         for entry in suite:
             assert "rtl_log" in entry and "tlm_log" in entry
+
+    def test_regression_suite_covers_every_mismatch_type(self):
+        suite = generate_regression_suite(n_logs=50, n_transactions=20, seed=1)
+        injected_types = {e["injected"].mismatch_type for e in suite if e["injected"]}
+        assert injected_types == set(MismatchType)
+        assert any(e["injected"] is None for e in suite)

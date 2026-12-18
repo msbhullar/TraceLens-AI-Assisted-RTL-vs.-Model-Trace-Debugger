@@ -220,22 +220,22 @@ def generate_regression_suite(
     seed: int = 42,
 ) -> List[dict]:
     """
-    Generate a full regression suite: n_logs pairs, cycling through the
-    injectable failure types (mirrors the resume claim of "50 synthetic
-    regression logs with 6 injected failure types").
+    Generate a regression suite of n_logs pairs.
 
-    Roughly 1/7 of logs are "clean" (no injected mismatch) to test for
-    false positives.
+    Every 7th log is clean (no injected mismatch) to test for false
+    positives; the rest cycle through all 7 injectable mismatch types in
+    order, so every type is represented. For the scored benchmark, see
+    backend/evals/.
     """
-    rng = random.Random(seed)
-    failure_types = [m for m in MismatchType]  # all 7; resume says 6 -- see note below
+    failure_types = list(MismatchType)
     suite = []
+    buggy_count = 0
     for i in range(n_logs):
-        # ~15% clean logs to validate no false positives; rest cycle through mismatch types
         if i % 7 == 0:
             mismatch = None
         else:
-            mismatch = failure_types[i % len(failure_types)]
+            mismatch = failure_types[buggy_count % len(failure_types)]
+            buggy_count += 1
         rtl, tlm, injected = generate_pair(
             n_transactions=n_transactions, seed=seed + i, inject=mismatch
         )

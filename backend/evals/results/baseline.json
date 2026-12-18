@@ -1,0 +1,3414 @@
+[
+  {
+    "overall": {
+      "buggy_scenarios": 350,
+      "clean_scenarios": 50,
+      "detection_rate": 1.0,
+      "type_accuracy": 1.0,
+      "localization_accuracy": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "per_type": [
+      {
+        "label": "ADDRESS_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "DATA_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "EXTRA_TRANSACTION",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "MISSING_TRANSACTION",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "ORDERING_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "STATE_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "TIMING_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "CLEAN",
+        "scenarios": 50,
+        "detection_rate": 0.0,
+        "type_accuracy": null,
+        "localization_accuracy": null,
+        "mean_findings": 0.0
+      }
+    ],
+    "config": {
+      "seeds_per_type": 50,
+      "clean_scenarios": 50,
+      "n_transactions": 40,
+      "timing_threshold_ns": 100,
+      "tlm_jitter_ns": 0,
+      "parse_failures": 0,
+      "total_scenarios": 400,
+      "elapsed_s": 0.166
+    },
+    "misses": []
+  },
+  {
+    "overall": {
+      "buggy_scenarios": 350,
+      "clean_scenarios": 50,
+      "detection_rate": 1.0,
+      "type_accuracy": 1.0,
+      "localization_accuracy": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "per_type": [
+      {
+        "label": "ADDRESS_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "DATA_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "EXTRA_TRANSACTION",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "MISSING_TRANSACTION",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "ORDERING_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "STATE_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "TIMING_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 1.0,
+        "mean_findings": 1.0
+      },
+      {
+        "label": "CLEAN",
+        "scenarios": 50,
+        "detection_rate": 0.0,
+        "type_accuracy": null,
+        "localization_accuracy": null,
+        "mean_findings": 0.0
+      }
+    ],
+    "config": {
+      "seeds_per_type": 50,
+      "clean_scenarios": 50,
+      "n_transactions": 40,
+      "timing_threshold_ns": 100,
+      "tlm_jitter_ns": 50,
+      "parse_failures": 0,
+      "total_scenarios": 400,
+      "elapsed_s": 0.172
+    },
+    "misses": []
+  },
+  {
+    "overall": {
+      "buggy_scenarios": 350,
+      "clean_scenarios": 50,
+      "detection_rate": 1.0,
+      "type_accuracy": 0.14285714285714285,
+      "localization_accuracy": 0.0,
+      "false_positive_rate": 1.0
+    },
+    "per_type": [
+      {
+        "label": "ADDRESS_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 0.0,
+        "localization_accuracy": 0.0,
+        "mean_findings": 13.76
+      },
+      {
+        "label": "DATA_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 0.0,
+        "localization_accuracy": 0.0,
+        "mean_findings": 13.76
+      },
+      {
+        "label": "EXTRA_TRANSACTION",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 0.0,
+        "localization_accuracy": 0.0,
+        "mean_findings": 13.78
+      },
+      {
+        "label": "MISSING_TRANSACTION",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 0.0,
+        "localization_accuracy": 0.0,
+        "mean_findings": 13.36
+      },
+      {
+        "label": "ORDERING_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 0.0,
+        "localization_accuracy": 0.0,
+        "mean_findings": 13.76
+      },
+      {
+        "label": "STATE_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 0.0,
+        "localization_accuracy": 0.0,
+        "mean_findings": 13.76
+      },
+      {
+        "label": "TIMING_MISMATCH",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": 1.0,
+        "localization_accuracy": 0.0,
+        "mean_findings": 13.42
+      },
+      {
+        "label": "CLEAN",
+        "scenarios": 50,
+        "detection_rate": 1.0,
+        "type_accuracy": null,
+        "localization_accuracy": null,
+        "mean_findings": 12.76
+      }
+    ],
+    "config": {
+      "seeds_per_type": 50,
+      "clean_scenarios": 50,
+      "n_transactions": 40,
+      "timing_threshold_ns": 100,
+      "tlm_jitter_ns": 150,
+      "parse_failures": 0,
+      "total_scenarios": 400,
+      "elapsed_s": 0.165
+    },
+    "misses": [
+      {
+        "scenario_id": "data_mismatch_1000",
+        "label": "DATA_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1001",
+        "label": "DATA_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1002",
+        "label": "DATA_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1003",
+        "label": "DATA_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1004",
+        "label": "DATA_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1005",
+        "label": "DATA_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1006",
+        "label": "DATA_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1007",
+        "label": "DATA_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1008",
+        "label": "DATA_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1009",
+        "label": "DATA_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1010",
+        "label": "DATA_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1011",
+        "label": "DATA_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1012",
+        "label": "DATA_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1013",
+        "label": "DATA_MISMATCH",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1014",
+        "label": "DATA_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1015",
+        "label": "DATA_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1016",
+        "label": "DATA_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1017",
+        "label": "DATA_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1018",
+        "label": "DATA_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1019",
+        "label": "DATA_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1020",
+        "label": "DATA_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1021",
+        "label": "DATA_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1022",
+        "label": "DATA_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1023",
+        "label": "DATA_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1024",
+        "label": "DATA_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1025",
+        "label": "DATA_MISMATCH",
+        "total_findings": 8,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1026",
+        "label": "DATA_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1027",
+        "label": "DATA_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1028",
+        "label": "DATA_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1029",
+        "label": "DATA_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1030",
+        "label": "DATA_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1031",
+        "label": "DATA_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1032",
+        "label": "DATA_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1033",
+        "label": "DATA_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1034",
+        "label": "DATA_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1035",
+        "label": "DATA_MISMATCH",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1036",
+        "label": "DATA_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1037",
+        "label": "DATA_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1038",
+        "label": "DATA_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1039",
+        "label": "DATA_MISMATCH",
+        "total_findings": 7,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1040",
+        "label": "DATA_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1041",
+        "label": "DATA_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1042",
+        "label": "DATA_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1043",
+        "label": "DATA_MISMATCH",
+        "total_findings": 7,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1044",
+        "label": "DATA_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1045",
+        "label": "DATA_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1046",
+        "label": "DATA_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1047",
+        "label": "DATA_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1048",
+        "label": "DATA_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "data_mismatch_1049",
+        "label": "DATA_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1000",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1001",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1002",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1003",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1004",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1005",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1006",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1007",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1008",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1009",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1010",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1011",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1012",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1013",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1014",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1015",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1016",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1017",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1018",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1019",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1020",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1021",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1022",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1023",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1024",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1025",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 8,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1026",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1027",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1028",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1029",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1030",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1031",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1032",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1033",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1034",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1035",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1036",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1037",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1038",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1039",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 7,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1040",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1041",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1042",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1043",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 7,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1044",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1045",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1046",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1047",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1048",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "address_mismatch_1049",
+        "label": "ADDRESS_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1000",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1001",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1002",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1003",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1004",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1005",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1006",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1007",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1008",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1009",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1010",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1011",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1012",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1013",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1014",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1015",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1016",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1017",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1018",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1019",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1020",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1021",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1022",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1023",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1024",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1025",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 8,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1026",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1027",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1028",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1029",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1030",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1031",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1032",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1033",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1034",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1035",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1036",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1037",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1038",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1039",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 7,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1040",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1041",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1042",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1043",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 6,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1044",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1045",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1046",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1047",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1048",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "timing_mismatch_1049",
+        "label": "TIMING_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": true,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1000",
+        "label": "STATE_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1001",
+        "label": "STATE_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1002",
+        "label": "STATE_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1003",
+        "label": "STATE_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1004",
+        "label": "STATE_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1005",
+        "label": "STATE_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1006",
+        "label": "STATE_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1007",
+        "label": "STATE_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1008",
+        "label": "STATE_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1009",
+        "label": "STATE_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1010",
+        "label": "STATE_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1011",
+        "label": "STATE_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1012",
+        "label": "STATE_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1013",
+        "label": "STATE_MISMATCH",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1014",
+        "label": "STATE_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1015",
+        "label": "STATE_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1016",
+        "label": "STATE_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1017",
+        "label": "STATE_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1018",
+        "label": "STATE_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1019",
+        "label": "STATE_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1020",
+        "label": "STATE_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1021",
+        "label": "STATE_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1022",
+        "label": "STATE_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1023",
+        "label": "STATE_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1024",
+        "label": "STATE_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1025",
+        "label": "STATE_MISMATCH",
+        "total_findings": 8,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1026",
+        "label": "STATE_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1027",
+        "label": "STATE_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1028",
+        "label": "STATE_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1029",
+        "label": "STATE_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1030",
+        "label": "STATE_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1031",
+        "label": "STATE_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1032",
+        "label": "STATE_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1033",
+        "label": "STATE_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1034",
+        "label": "STATE_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1035",
+        "label": "STATE_MISMATCH",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1036",
+        "label": "STATE_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1037",
+        "label": "STATE_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1038",
+        "label": "STATE_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1039",
+        "label": "STATE_MISMATCH",
+        "total_findings": 7,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1040",
+        "label": "STATE_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1041",
+        "label": "STATE_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1042",
+        "label": "STATE_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1043",
+        "label": "STATE_MISMATCH",
+        "total_findings": 7,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1044",
+        "label": "STATE_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1045",
+        "label": "STATE_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1046",
+        "label": "STATE_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1047",
+        "label": "STATE_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1048",
+        "label": "STATE_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "state_mismatch_1049",
+        "label": "STATE_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1000",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1001",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1002",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1003",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1004",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1005",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1006",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1007",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 8,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1008",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1009",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1010",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1011",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1012",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1013",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1014",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1015",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1016",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1017",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1018",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1019",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1020",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1021",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1022",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1023",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1024",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1025",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 8,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1026",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1027",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1028",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1029",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1030",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1031",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1032",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1033",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1034",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1035",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1036",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1037",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1038",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1039",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 5,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1040",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1041",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1042",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1043",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1044",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1045",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1046",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1047",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1048",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "missing_transaction_1049",
+        "label": "MISSING_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1000",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1001",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1002",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1003",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1004",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1005",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1006",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1007",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1008",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1009",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1010",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1011",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1012",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1013",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1014",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1015",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1016",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1017",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1018",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1019",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1020",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1021",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1022",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1023",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1024",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1025",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 7,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1026",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1027",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1028",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1029",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1030",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1031",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1032",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1033",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1034",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1035",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1036",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1037",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1038",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1039",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 6,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1040",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1041",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1042",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1043",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 8,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1044",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1045",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1046",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1047",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1048",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "extra_transaction_1049",
+        "label": "EXTRA_TRANSACTION",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1000",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1001",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1002",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1003",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1004",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1005",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1006",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1007",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1008",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1009",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1010",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1011",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 17,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1012",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1013",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1014",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1015",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1016",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1017",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1018",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1019",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1020",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1021",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1022",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1023",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1024",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1025",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 8,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1026",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1027",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 20,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1028",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1029",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1030",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1031",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 18,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1032",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1033",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1034",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 11,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1035",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 10,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1036",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1037",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1038",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1039",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 7,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1040",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1041",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 19,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1042",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 13,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1043",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 7,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1044",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 15,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1045",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1046",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 16,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1047",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 12,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1048",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 9,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      },
+      {
+        "scenario_id": "ordering_mismatch_1049",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 14,
+        "detected": true,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": "TIMING_MISMATCH"
+      }
+    ]
+  }
+]
