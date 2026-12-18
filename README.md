@@ -1,70 +1,64 @@
 # TraceLens
 
-An AI-assisted simulation trace debugger that automatically detects mismatches between RTL and SystemC/TLM functional model logs, localizes the first point of divergence, and generates grounded natural language debug summaries powered by an LLM explanation layer.
+An AI-assisted simulation trace debugger. TraceLens compares an RTL simulation log against a SystemC/TLM functional-model log, detects every mismatch, pinpoints the first point of divergence, and can ask an LLM for a plain-English debug summary of the result.
 
-> **Core design principle:** The deterministic engine does the debugging. The LLM explains it.
+> **Core design principle:** the deterministic engine does the debugging. The LLM explains it.
 
 ---
 
-## The Problem
+## The problem
 
-In hardware/software validation workflows, engineers run simulations and compare RTL behavior against SystemC/TLM functional models. When they disagree, engineers must manually scan thousands of log lines to find where behavior first diverged — a slow, error-prone process.
-
-TraceLens automates this: parse → align → detect → explain.
+In hardware validation, engineers run the same test on the RTL and on a TLM reference model and compare the results. When they disagree, someone has to scan thousands of log lines to find where behavior first diverged. TraceLens automates that: **parse → align → detect → localize → explain**.
 
 ---
 
 ## Features
 
-- **Log parsing** — Converts raw RTL and TLM simulation logs into structured, typed transaction events using Pydantic
-- **Trace alignment** — Matches RTL and TLM events by transaction ID, address, and protocol state
-- **Mismatch detection** — Identifies 7 failure categories: data, timing, state transition, missing transaction, extra transaction, error flag, and register config mismatches
-- **First-divergence localization** — Pinpoints the exact timestamp and transaction where RTL and model behavior first diverge
-- **LLM debug summaries** — Sends structured mismatch context to an LLM that generates evidence-cited, actionable debug reports
-- **Dashboard** — Next.js UI displaying parsed transactions, mismatch table, and AI-generated debug report
-- **Synthetic log generator** — Generates realistic RTL/TLM log pairs with 6 controllable bug injection types for evaluation
+- **Log parsing:** turns RTL and TLM logs into typed `TraceEvent`s (Pydantic). Format spec: [docs/log_format.md](docs/log_format.md).
+- **Trace alignment:** pairs RTL and TLM events by `txn_id`, falling back to `(event_type, addr)` when IDs drift.
+- **Mismatch detection:** 7 categories: address, data, state, timing, missing transaction, extra transaction, ordering.
+- **First-divergence localization:** orders findings by simulated time and reports the earliest one.
+- **LLM explanation (optional):** sends only the structured findings, never raw logs, to OpenAI `gpt-4o-mini` for a short debug summary.
+- **REST API:** FastAPI `POST /analyze` and `GET /health`.
+- **Dashboard:** Next.js page to paste two logs and view the findings, first divergence and summary.
+- **Synthetic generator + evaluation harness:** generates RTL/TLM pairs with labelled injected bugs and scores the engine against them.
 
 ---
 
-## Tech Stack
+## Tech stack
 
 | Layer | Technology |
 |---|---|
-| Backend API | FastAPI + Uvicorn |
-| Log Parsing & Detection | Python, Pydantic, Regex |
-| LLM Integration | LangChain + OpenAI GPT-3.5-turbo |
-| Database | PostgreSQL |
-| Frontend | Next.js 14 + Tailwind CSS |
-| Containerization | Docker + Docker Compose |
+| Backend API | Python 3.11+, FastAPI, Uvicorn |
+| Parsing, alignment, detection | Python, Pydantic |
+| LLM explanation | OpenAI Python SDK (`gpt-4o-mini`) |
+| Frontend | Next.js 16, React 19, Tailwind CSS 4 |
+| Tests and CI | pytest, GitHub Actions |
 
 ---
 
-## Project Structure
+## Project structure
 
 ```
-tracelens/
-├── parser/
-│   ├── rtl_parser.py           # Parses RTL simulation logs into structured events
-│   ├── tlm_parser.py           # Parses TLM/SystemC model logs into structured events
-│   └── schemas.py              # Pydantic models for transaction events
-├── engine/
-│   ├── aligner.py              # Matches RTL and TLM events by txn_id, address, state
-│   ├── mismatch_detector.py    # Detects 7 mismatch categories across aligned pairs
-│   └── divergence.py           # First-divergence localization algorithm
-├── llm/
-│   ├── summarizer.py           # Sends structured mismatch context to LLM
-│   └── prompts.py              # Prompt templates for debug summary generation
-├── synthetic/
-│   └── log_generator.py        # Generates RTL/TLM log pairs with injected bugs
-├── evaluation/
-│   └── evaluate.py             # Measures mismatch detection and divergence accuracy
-├── api.py                      # FastAPI REST API (upload, analyze, report endpoints)
-├── db.py                       # PostgreSQL schema and query helpers
-├── requirements.txt
-├── docker-compose.yml
-└── frontend/                   # Next.js dashboard
-    └── app/
-        └── page.tsx            # Mismatch table, timeline, and AI report display
+backend/
+  app/
+    main.py                     FastAPI app, CORS, /health
+    api/routes.py               POST /analyze: runs the whole pipeline
+    api/schemas.py              request/response models
+    models/events.py            TraceEvent and enums
+    parser/log_parser.py        log text -> TraceEvents
+    parser/synthetic_generator.py  RTL/TLM pairs with injected bugs
+    alignment/aligner.py        RTL <-> TLM matching
+    detection/detector.py       7 mismatch categories
+    localization/localizer.py   first divergence + timeline
+    llm/explainer.py            optional LLM summary
+  evals/                        labelled dataset, metrics, run_eval.py
+    results/baseline.md         latest measured results
+  tests/                        pytest suite (runs offline)
+frontend/
+  app/page.tsx                  dashboard
+docs/
+  log_format.md                 log format and mismatch categories
 ```
 
 ---
@@ -72,217 +66,132 @@ tracelens/
 ## Architecture
 
 ```
-User uploads RTL log + TLM log
-              │
-              ▼
-        FastAPI Backend
-              │
-              ▼
-     Log Parser (Python + Pydantic)
-     RTL log ──────────► Structured Events
-     TLM log ──────────► Structured Events
-              │
-              ▼
-      Trace Alignment Engine
-      (match by txn_id, addr, state)
-              │
-              ▼
-     Mismatch Detection Engine
-     (7 failure categories)
-              │
-              ▼
-     First-Divergence Localization
-     (exact timestamp + transaction)
-              │
-              ▼
-     Structured Mismatch Report
-     (stored in PostgreSQL)
-              │
-              ▼
-     LLM Explanation Layer
-     (grounded summary, no hallucination)
-              │
-              ▼
-     Next.js Dashboard
-     (table + timeline + AI report)
+RTL log + TLM log  (dashboard or POST /analyze)
+        │
+        ▼
+Parser ──► typed TraceEvents (RTL, TLM)
+        │
+        ▼
+Aligner ──► matched pairs + missing-in-TLM + extra-in-TLM
+        │
+        ▼
+Detector ──► findings in 7 categories
+        │
+        ▼
+Localizer ──► first divergence + time-ordered timeline
+        │
+        ▼ (optional, include_explanation=true)
+LLM explainer ──► short debug summary built only from the findings
+        │
+        ▼
+JSON response / dashboard
 ```
 
 ---
 
-## Getting Started
+## Getting started
 
-### Prerequisites
-
-- Python 3.11+
-- Node.js 18+
-- Docker Desktop
-- OpenAI API key
-
-### 1. Clone the repository
+### Backend
 
 ```bash
-git clone https://github.com/msbhullar/tracelens.git
-cd tracelens
-```
-
-### 2. Set up Python environment
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
+cd backend
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
 ```
 
-### 3. Set up environment variables
-
-Create a `.env` file in the root directory:
-
-```
-OPENAI_API_KEY=your_openai_api_key_here
-DATABASE_URL=postgresql://postgres:password@localhost:5432/tracelensdb
-```
-
-### 4. Start the database
+The LLM summary is optional. To turn it on, set a key before starting the server:
 
 ```bash
-docker-compose up -d db
+export OPENAI_API_KEY=your_key_here
 ```
 
-### 5. Start the backend API
+Without a key, `/analyze` still returns all findings and reports the explanation as unavailable.
 
-```bash
-uvicorn api:app --reload --port 8000
-```
-
-### 6. Start the frontend
+### Frontend
 
 ```bash
 cd frontend
 npm install
 npm run dev
-# Open http://localhost:3000
+# open http://localhost:3000 (expects the backend on http://127.0.0.1:8000)
 ```
 
----
-
-## How to Use
-
-1. Open `http://localhost:3000` in your browser
-2. Upload an RTL log file and a TLM log file using the upload panel
-3. Click **Analyze** — the engine parses, aligns, and detects mismatches automatically
-4. View the mismatch table, first-divergence marker, and AI-generated debug report
-5. To test with synthetic logs, run the generator first (see below)
-
----
-
-## Synthetic Log Generation
-
-Since real simulation logs are proprietary, TraceLens includes a synthetic log generator that models a realistic protocol:
-
-**Protocol states:** `RESET → CONFIG → IDLE → TX_ACTIVE / RX_ACTIVE → ERROR`
-
-**Transaction types:** `READ, WRITE, FRAME_TX, FRAME_RX, INTERRUPT`
-
-**Injected bug types:**
-- Wrong register value (data mismatch)
-- Missing interrupt (missing transaction)
-- Delayed transaction (timing mismatch)
-- Wrong state transition (state mismatch)
-- Extra frame emitted by model (extra transaction)
-- Error flag mismatch after invalid frame
+### API example
 
 ```bash
-python synthetic/log_generator.py --num_logs 50 --output_dir data/synthetic/
+curl -s http://127.0.0.1:8000/analyze \
+  -H 'Content-Type: application/json' \
+  -d '{"rtl_log": "...", "tlm_log": "...", "timing_threshold_ns": 100, "include_explanation": false}'
 ```
 
-This generates 50 RTL/TLM log pairs with ground-truth mismatch labels for evaluation.
+The response holds `total_findings`, `first_divergence`, the time-ordered `timeline` and an optional `explanation`.
 
 ---
 
-## Mismatch Categories
+## Synthetic logs
 
-| Category | Example |
-|---|---|
-| Data mismatch | RTL writes `0x01`, model writes `0x00` to same address |
-| Timing mismatch | RTL event at `100ns`, model event at `180ns` |
-| Missing transaction | RTL has txn `id=42`, model does not |
-| Extra transaction | Model emits txn not present in RTL |
-| State mismatch | RTL state is `ACTIVE`, model state is `IDLE` |
-| Error flag mismatch | RTL raises error flag, model does not |
-| Register config mismatch | Different register value after same operation |
+Real simulation logs are usually proprietary, so TraceLens ships a generator for a CAN XL / MACsec-style scenario: register reads and writes, bus accesses, packet TX/RX with protocol state, and testbench annotations such as `CRC_ERROR`.
 
----
+```python
+from app.parser.synthetic_generator import MismatchType, generate_pair
 
-## LLM Debug Summary
-
-The LLM explanation layer receives structured mismatch context — not raw logs — and produces grounded, evidence-cited debug reports:
-
-```
-First divergence detected at transaction id=88, timestamp=240ns.
-
-RTL transitions: IDLE → ERROR_PASSIVE
-TLM model transitions: IDLE → ACTIVE
-
-Both transitions occur immediately after an invalid frame event at 235ns.
-
-Recommended checks:
-1. Verify error-frame handling in the model state machine.
-2. Confirm whether the ERROR_PASSIVE transition condition is implemented.
-3. Compare register configuration at address 0x104 before transaction 88.
+rtl_log, tlm_log, injected = generate_pair(
+    n_transactions=40, seed=1, inject=MismatchType.STATE_MISMATCH
+)
+print(injected)  # ground truth: type, txn_id, description
 ```
 
-The LLM only uses evidence from the mismatch detection engine — it never infers or hallucinate details not present in the structured report.
+Any of the 7 mismatch types can be injected, or `inject=None` for a clean pair.
 
 ---
 
 ## Evaluation
 
 ```bash
-python evaluation/evaluate.py --data_dir data/synthetic/
+cd backend
+python -m evals.run_eval --out evals/results
 ```
 
-Outputs:
+This builds 400 labelled scenarios per profile (50 seeds × 7 mismatch types + 50 clean pairs, one injected bug each) and scores the deterministic engine. Latest results ([full report](backend/evals/results/baseline.md)):
 
-| Metric | Score |
-|---|---|
-| Mismatch detection accuracy | 94% |
-| First-divergence localization accuracy | 90% |
-| Parser success rate | 100% |
+| Metric | Exact TLM timestamps | TLM jitter 0–50 ns | TLM jitter 0–150 ns |
+|---|---|---|---|
+| Detection rate | 100.0% | 100.0% | 100.0% |
+| First-divergence type accuracy | 100.0% | 100.0% | 14.3% |
+| First-divergence localization accuracy | 100.0% | 100.0% | 0.0% |
+| False-positive rate on clean runs | 0.0% | 0.0% | 100.0% |
 
-Evaluated on 50 synthetic regression logs with 6 injected failure types.
+**How to read this:** on clean synthetic data, where the TLM log is an exact copy of RTL plus one bug, the engine is perfect. Real TLM models are only loosely timed, so the jitter profiles add random delay to every TLM timestamp. Once that delay can exceed the fixed 100 ns timing threshold, timing noise floods the report and buries the real bug. That's the main weakness the roadmap below targets.
 
 ---
 
-## Restarting the Project
+## Tests
 
 ```bash
-# 1. Start the database
-docker-compose up -d db
-
-# 2. Activate Python environment
-source venv/bin/activate
-
-# 3. Start the backend
-uvicorn api:app --reload --port 8000
-
-# 4. Start the frontend (new terminal)
-cd frontend && npm run dev
+cd backend
+pytest
 ```
+
+The suite runs fully offline; the LLM call is mocked.
 
 ---
 
-## Future Improvements
+## Roadmap
 
-- Failure clustering across multiple regression runs using embeddings
-- Vector search over historical failures (pgvector + semantic similarity)
-- Timeline visualization of RTL vs TLM event sequences
-- Support for additional log formats (UVM, VCD, FSDB)
-- Export debug report as PDF or Markdown
-- Background job queue (Celery + Redis) for large log files
+1. **Foundation** (done): offline tests, format spec, evaluation harness, CI.
+2. Realistic bug mechanisms (constant time shift, byte swap, stale register, state skip, multi-bug) and a tool layer over the engine.
+3. MCP server exposing the engine as tools for Claude Desktop/Code and other MCP clients.
+4. Investigator agent that proposes root-cause hypotheses with cited evidence.
+5. Verifier with deterministic checks, human accept/reject and report writer.
+6. Dashboard upgrade: side-by-side trace view and triage panel.
+7. Batch mode: cluster failures across a regression run by root cause.
+8. Trace from real open-source RTL (Verilator + cocotb) against a Python reference model.
+9. Docker Compose, hosted demo and walkthrough.
 
 ---
 
 ## Author
 
 Maninderjit Bhullar
-Master of Computer Science — Arizona State University
+Master of Computer Science, Arizona State University

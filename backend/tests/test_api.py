@@ -1,5 +1,6 @@
 from fastapi.testclient import TestClient
 
+from app.api import routes
 from app.main import app
 from app.parser.synthetic_generator import MismatchType, generate_pair
 
@@ -74,10 +75,20 @@ class TestExplanationFlag:
         assert response.status_code == 200
         assert response.json()["explanation"] is None
 
-    def test_include_explanation_true_returns_text(self):
+    def test_include_explanation_true_returns_text(self, monkeypatch):
+        """The LLM call is mocked so this runs offline; the real call is in app.llm.explainer."""
         rtl_text, tlm_text, injected = generate_pair(
             n_transactions=15, seed=2, inject=MismatchType.STATE_MISMATCH
         )
+        captured = {}
+
+        def fake_explain(first_divergence, timeline):
+            captured["first_divergence"] = first_divergence
+            captured["timeline"] = timeline
+            txn = ", ".join(first_divergence.finding.txn_ids)
+            return f"First divergence at {txn}: state differs between RTL and TLM."
+
+        monkeypatch.setattr(routes, "explain", fake_explain)
         response = client.post(
             "/analyze",
             json={
@@ -89,6 +100,41 @@ class TestExplanationFlag:
         assert response.status_code == 200
         body = response.json()
         assert body["explanation"] is not None
-        assert len(body["explanation"]) > 0
-        # The explanation should reference the actual transaction involved
+        # The explainer receives the localized first divergence, not raw logs
+        assert injected.txn_id in captured["first_divergence"].finding.txn_ids
         assert injected.txn_id in body["explanation"]
+
+    def test_missing_api_key_degrades_gracefully(self, monkeypatch):
+        monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+        rtl_text, tlm_text, _ = generate_pair(
+            n_transactions=15, seed=2, inject=MismatchType.STATE_MISMATCH
+        )
+        response = client.post(
+            "/analyze",
+            json={"rtl_log": rtl_text, "tlm_log": tlm_text, "include_explanation": True},
+        )
+        assert response.status_code == 200
+        body = response.json()
+        assert body["explanation"].startswith("[Explanation unavailable")
+        assert body["total_findings"] == 1
+
+
+class TestExplanationPrompt:
+    def test_prompt_contains_first_divergence_facts(self):
+        from app.alignment.aligner import align_events
+        from app.detection.detector import detect_mismatches
+        from app.llm.explainer import _build_prompt
+        from app.localization.localizer import localize
+        from app.models import TraceSource
+        from app.parser.log_parser import parse_log_text
+
+        rtl_text, tlm_text, injected = generate_pair(
+            n_transactions=15, seed=2, inject=MismatchType.STATE_MISMATCH
+        )
+        alignment = align_events(
+            parse_log_text(rtl_text, TraceSource.RTL), parse_log_text(tlm_text, TraceSource.TLM)
+        )
+        result = localize(alignment, detect_mismatches(alignment))
+        prompt = _build_prompt(result.first_divergence, result.timeline)
+        assert injected.txn_id in prompt
+        assert "STATE_MISMATCH" in prompt
