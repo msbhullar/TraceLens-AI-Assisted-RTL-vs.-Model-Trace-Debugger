@@ -21,7 +21,8 @@ In hardware validation, engineers run the same test on the RTL and on a TLM refe
 - **LLM explanation (optional):** sends only the structured findings, never raw logs, to OpenAI `gpt-4o-mini` for a short debug summary.
 - **REST API:** FastAPI `POST /analyze` and `GET /health`.
 - **Dashboard:** Next.js page to paste two logs and view the findings, first divergence and summary.
-- **Synthetic generator + evaluation harness:** generates RTL/TLM pairs with labelled injected bugs and scores the engine against them.
+- **Synthetic generators + evaluation harness:** RTL/TLM pairs with labelled injected symptoms, and scenarios driven by real bug *mechanisms* (time shift, byte swap, stale register, state skip, dropped response), scored against ground truth.
+- **Tool layer:** read-only queries and deterministic root-cause checks over an analyzed scenario, the building blocks for the MCP server and triage agents.
 
 ---
 
@@ -47,13 +48,18 @@ backend/
     api/schemas.py              request/response models
     models/events.py            TraceEvent and enums
     parser/log_parser.py        log text -> TraceEvents
-    parser/synthetic_generator.py  RTL/TLM pairs with injected bugs
+    parser/synthetic_generator.py  RTL/TLM pairs with one injected symptom
+    parser/mechanism_generator.py  RTL/TLM pairs with root-cause bug mechanisms
+    pipeline.py                 parse -> align -> detect -> localize in one call
+    store/                      in-memory store of analyzed scenarios (scenario_id)
+    tools/queries.py            summary, first divergence, windows, register history, ...
+    tools/checks.py             deterministic root-cause checks
     alignment/aligner.py        RTL <-> TLM matching
     detection/detector.py       7 mismatch categories
     localization/localizer.py   first divergence + timeline
     llm/explainer.py            optional LLM summary
-  evals/                        labelled dataset, metrics, run_eval.py
-    results/baseline.md         latest measured results
+  evals/                        benchmarks: run_eval.py, mechanism_eval.py
+    results/                    latest measured results
   tests/                        pytest suite (runs offline)
 frontend/
   app/page.tsx                  dashboard
@@ -164,6 +170,51 @@ This builds 400 labelled scenarios per profile (50 seeds × 7 mismatch types + 5
 
 **How to read this:** on clean synthetic data, where the TLM log is an exact copy of RTL plus one bug, the engine is perfect. Real TLM models are only loosely timed, so the jitter profiles add random delay to every TLM timestamp. Once that delay can exceed the fixed 100 ns timing threshold, timing noise floods the report and buries the real bug. That's the main weakness the roadmap below targets.
 
+### Root-cause mechanism benchmark
+
+```bash
+cd backend
+python -m evals.mechanism_eval --out evals/results
+```
+
+Real model bugs are causes that produce many symptoms. This benchmark injects 5 bug mechanisms, alone and in pairs (300 scenarios per profile), and asks two questions: does the earliest finding point at the root cause, and does the matching deterministic check confirm the mechanism? ([full report](backend/evals/results/mechanisms.md))
+
+| Metric | Exact TLM timestamps | TLM jitter 0–50 ns | TLM jitter 0–150 ns |
+|---|---|---|---|
+| Mean findings per buggy scenario | 25.7 | 25.7 | 46.6 |
+| First divergence on root transaction | 100.0% | 100.0% | 0.0% |
+| Mechanism confirmed by its check | 100.0% | 100.0% | 99.7% |
+| False confirmations per scenario | 0.00 | 0.00 | 0.00 |
+| Findings explained by passing checks | 100.0% | 100.0% | 51.9% |
+
+One bug produces about 26 findings on average, and under timing noise the first divergence no longer points at the cause. The checks still confirm the right mechanism almost every time, once you know which one to run. Choosing the right check and its arguments, and explaining the result, is the job of the triage agents in the next milestones.
+
+---
+
+## Tool layer
+
+`backend/app/tools` works on a scenario held in the scenario store and returns small JSON results.
+
+| Query | Returns |
+|---|---|
+| `get_summary` | Counts per mismatch type, first divergence, time range |
+| `get_first_divergence` | Earliest finding with its RTL and TLM events |
+| `list_findings` | Findings filtered by type and time window |
+| `get_window` | RTL and TLM events around one transaction, annotations included |
+| `get_register_history` | Every access to one address in both traces |
+| `get_state_trace` | Protocol state over time in both traces |
+| `compare_field` | One field of one transaction, RTL vs TLM |
+
+| Check | Confirms |
+|---|---|
+| `constant_time_shift` | TLM is late by one constant delta from some point on (finds the start and the delta) |
+| `byte_swap` | Data mismatches are byte-reversed RTL values |
+| `stale_register` | Register reads return an older write instead of the latest |
+| `state_skip` | TLM reports the next protocol state too early |
+| `missing_after_annotation` | Every missing TLM transaction follows the same annotation (e.g. `CRC_ERROR`) |
+
+Each check returns `passed`, a one-line summary, the findings it explains, cited evidence with line numbers, and the parameters it inferred.
+
 ---
 
 ## Tests
@@ -180,7 +231,7 @@ The suite runs fully offline; the LLM call is mocked.
 ## Roadmap
 
 1. **Foundation** (done): offline tests, format spec, evaluation harness, CI.
-2. Realistic bug mechanisms (constant time shift, byte swap, stale register, state skip, multi-bug) and a tool layer over the engine.
+2. **Bug mechanisms and tool layer** (done): mechanism generator and benchmark, scenario store, queries, deterministic checks.
 3. MCP server exposing the engine as tools for Claude Desktop/Code and other MCP clients.
 4. Investigator agent that proposes root-cause hypotheses with cited evidence.
 5. Verifier with deterministic checks, human accept/reject and report writer.

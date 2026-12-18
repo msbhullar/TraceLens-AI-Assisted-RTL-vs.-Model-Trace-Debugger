@@ -54,6 +54,9 @@ class TraceEvent(BaseModel):
     raw_line: Optional[str] = Field(
         default=None, description="Original log line, kept for debug summaries"
     )
+    line_no: Optional[int] = Field(
+        default=None, description="1-based line number in the source log, for citations"
+    )
 
     @field_validator("addr", "data")
     @classmethod

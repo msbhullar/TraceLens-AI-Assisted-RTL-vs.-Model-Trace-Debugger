@@ -23,6 +23,8 @@ jobs:
         run: pytest -q
       - name: Evaluation smoke run
         run: python -m evals.run_eval --seeds 5 --clean 5
+      - name: Mechanism benchmark smoke run
+        run: python -m evals.mechanism_eval --seeds 3 --two-bug-seeds 1 --clean 3
 
   frontend:
     runs-on: ubuntu-latest

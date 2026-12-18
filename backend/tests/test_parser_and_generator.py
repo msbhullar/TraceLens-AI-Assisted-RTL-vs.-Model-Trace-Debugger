@@ -95,3 +95,7 @@ class TestSyntheticGenerator:
         injected_types = {e["injected"].mismatch_type for e in suite if e["injected"]}
         assert injected_types == set(MismatchType)
         assert any(e["injected"] is None for e in suite)
+
+    def test_parser_records_line_numbers_skipping_comments(self):
+        events = parse_log_text("# header\n\n100 | T1 | REG_WRITE | addr=0x1 data=0x2", TraceSource.RTL)
+        assert events[0].line_no == 3

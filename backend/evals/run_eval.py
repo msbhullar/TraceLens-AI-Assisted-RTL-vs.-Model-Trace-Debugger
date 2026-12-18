@@ -21,11 +21,9 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import List
 
-from app.alignment.aligner import align_events
-from app.detection.detector import DEFAULT_TIMING_THRESHOLD_NS, detect_mismatches
-from app.localization.localizer import localize
-from app.models import TraceSource
-from app.parser.log_parser import parse_log_text
+from app.detection.detector import DEFAULT_TIMING_THRESHOLD_NS
+from app.parser.log_parser import LogParseError
+from app.pipeline import run_pipeline
 
 from evals.dataset import build_dataset
 from evals.metrics import ScenarioScore, score_scenario, summarize
@@ -50,14 +48,11 @@ def run(
 
     for sc in scenarios:
         try:
-            rtl = parse_log_text(sc.rtl_log, TraceSource.RTL)
-            tlm = parse_log_text(sc.tlm_log, TraceSource.TLM)
-        except Exception:
+            result = run_pipeline(sc.rtl_log, sc.tlm_log, timing_threshold_ns)
+        except LogParseError:
             parse_failures += 1
             continue
-        alignment = align_events(rtl, tlm)
-        findings = detect_mismatches(alignment, timing_threshold_ns=timing_threshold_ns)
-        scores.append(score_scenario(sc, localize(alignment, findings)))
+        scores.append(score_scenario(sc, result.localization))
 
     elapsed = time.perf_counter() - start
     summary = summarize(scores)

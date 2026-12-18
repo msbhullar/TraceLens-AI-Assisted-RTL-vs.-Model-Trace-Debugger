@@ -41,3 +41,13 @@ class TestRunEval:
         md = to_markdown(summaries)
         assert "Exact TLM timestamps" in md
         assert "TLM jitter 0-150 ns" in md
+
+
+class TestMechanismEval:
+    def test_smoke_run_exact_timestamps(self):
+        from evals.mechanism_eval import run as run_mech, to_markdown as mech_md
+
+        summary = run_mech(seeds=2, two_bug_seeds=1, clean=2, n_frames=12, jitter_ns=0)
+        assert summary["overall"]["mechanism_confirmed"] == 1.0
+        assert summary["overall"]["false_confirmations_per_scenario"] == 0.0
+        assert "CONSTANT_TIME_SHIFT" in mech_md([summary])
