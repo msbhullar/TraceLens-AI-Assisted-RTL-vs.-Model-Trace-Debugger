@@ -12,6 +12,8 @@ TraceLens compares two logs of the same test: one from the RTL simulation and on
 - Blank lines and lines starting with `#` are skipped.
 - Any other line that doesn't match raises `LogParseError` with its line number, and `POST /analyze` returns HTTP 422.
 
+Each parsed event also records its 1-based `line_no` in the source log, so findings and tool results can cite exact lines.
+
 | Field | Type | Notes |
 |---|---|---|
 | `timestamp_ns` | integer, >= 0 | Simulated time in nanoseconds |

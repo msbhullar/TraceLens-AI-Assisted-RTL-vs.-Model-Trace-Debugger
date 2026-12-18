@@ -7,13 +7,10 @@ optional LLM explanation) behind a single POST /analyze endpoint.
 
 from fastapi import APIRouter, HTTPException
 
-from app.alignment.aligner import align_events
 from app.api.schemas import AnalyzeRequest, AnalyzeResponse, FindingResponse
-from app.detection.detector import detect_mismatches
 from app.llm.explainer import explain
-from app.localization.localizer import localize
-from app.models import TraceSource
-from app.parser.log_parser import LogParseError, parse_log_text
+from app.parser.log_parser import LogParseError
+from app.pipeline import run_pipeline
 
 router = APIRouter()
 
@@ -26,14 +23,14 @@ def analyze(request: AnalyzeRequest) -> AnalyzeResponse:
     Optionally includes an LLM-generated plain-English debug summary.
     """
     try:
-        rtl_events = parse_log_text(request.rtl_log, TraceSource.RTL)
-        tlm_events = parse_log_text(request.tlm_log, TraceSource.TLM)
+        result = run_pipeline(
+            request.rtl_log, request.tlm_log, timing_threshold_ns=request.timing_threshold_ns
+        )
     except LogParseError as e:
         raise HTTPException(status_code=422, detail=f"Failed to parse log: {e}")
 
-    alignment_result = align_events(rtl_events, tlm_events)
-    findings = detect_mismatches(alignment_result, timing_threshold_ns=request.timing_threshold_ns)
-    localization_result = localize(alignment_result, findings)
+    findings = result.findings
+    localization_result = result.localization
 
     timestamp_by_finding_id = {
         id(tf.finding): tf.timestamp_ns for tf in localization_result.timeline

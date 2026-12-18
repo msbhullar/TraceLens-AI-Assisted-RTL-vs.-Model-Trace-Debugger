@@ -1,0 +1,233 @@
+[
+  {
+    "config": {
+      "seeds_per_mechanism": 30,
+      "two_bug_seeds_per_combo": 10,
+      "two_bug_combos": 9,
+      "clean": 30,
+      "n_frames": 12,
+      "tlm_jitter_ns": 0,
+      "total_scenarios": 270
+    },
+    "overall": {
+      "scenarios": 240,
+      "mean_findings": 25.683333333333334,
+      "fd_on_root": 1.0,
+      "mechanism_confirmed": 1.0,
+      "false_confirmations_per_scenario": 0.0,
+      "findings_explained": 1.0
+    },
+    "groups": {
+      "CONSTANT_TIME_SHIFT": {
+        "scenarios": 30,
+        "mean_findings": 56.1,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "BYTE_SWAP": {
+        "scenarios": 30,
+        "mean_findings": 20.233333333333334,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "STALE_REGISTER": {
+        "scenarios": 30,
+        "mean_findings": 8.033333333333333,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "STATE_SKIP": {
+        "scenarios": 30,
+        "mean_findings": 8.166666666666666,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "DROPPED_RESPONSE": {
+        "scenarios": 30,
+        "mean_findings": 3.033333333333333,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "TWO_BUGS": {
+        "scenarios": 90,
+        "mean_findings": 36.63333333333333,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "CLEAN": {
+        "scenarios": 30,
+        "mean_findings": 0.0,
+        "fd_on_root": null,
+        "mechanism_confirmed": null,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      }
+    }
+  },
+  {
+    "config": {
+      "seeds_per_mechanism": 30,
+      "two_bug_seeds_per_combo": 10,
+      "two_bug_combos": 9,
+      "clean": 30,
+      "n_frames": 12,
+      "tlm_jitter_ns": 50,
+      "total_scenarios": 270
+    },
+    "overall": {
+      "scenarios": 240,
+      "mean_findings": 25.683333333333334,
+      "fd_on_root": 1.0,
+      "mechanism_confirmed": 1.0,
+      "false_confirmations_per_scenario": 0.0,
+      "findings_explained": 1.0
+    },
+    "groups": {
+      "CONSTANT_TIME_SHIFT": {
+        "scenarios": 30,
+        "mean_findings": 56.1,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "BYTE_SWAP": {
+        "scenarios": 30,
+        "mean_findings": 20.233333333333334,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "STALE_REGISTER": {
+        "scenarios": 30,
+        "mean_findings": 8.033333333333333,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "STATE_SKIP": {
+        "scenarios": 30,
+        "mean_findings": 8.166666666666666,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "DROPPED_RESPONSE": {
+        "scenarios": 30,
+        "mean_findings": 3.033333333333333,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "TWO_BUGS": {
+        "scenarios": 90,
+        "mean_findings": 36.63333333333333,
+        "fd_on_root": 1.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      },
+      "CLEAN": {
+        "scenarios": 30,
+        "mean_findings": 0.0,
+        "fd_on_root": null,
+        "mechanism_confirmed": null,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 1.0
+      }
+    }
+  },
+  {
+    "config": {
+      "seeds_per_mechanism": 30,
+      "two_bug_seeds_per_combo": 10,
+      "two_bug_combos": 9,
+      "clean": 30,
+      "n_frames": 12,
+      "tlm_jitter_ns": 150,
+      "total_scenarios": 270
+    },
+    "overall": {
+      "scenarios": 240,
+      "mean_findings": 46.604166666666664,
+      "fd_on_root": 0.0,
+      "mechanism_confirmed": 0.996969696969697,
+      "false_confirmations_per_scenario": 0.0,
+      "findings_explained": 0.5192348852997014
+    },
+    "groups": {
+      "CONSTANT_TIME_SHIFT": {
+        "scenarios": 30,
+        "mean_findings": 64.5,
+        "fd_on_root": 0.0,
+        "mechanism_confirmed": 0.9666666666666667,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 0.8367216627979503
+      },
+      "BYTE_SWAP": {
+        "scenarios": 30,
+        "mean_findings": 46.56666666666667,
+        "fd_on_root": 0.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 0.5752017767017478
+      },
+      "STALE_REGISTER": {
+        "scenarios": 30,
+        "mean_findings": 34.36666666666667,
+        "fd_on_root": 0.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 0.31730156257968645
+      },
+      "STATE_SKIP": {
+        "scenarios": 30,
+        "mean_findings": 34.5,
+        "fd_on_root": 0.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 0.32112223333252654
+      },
+      "DROPPED_RESPONSE": {
+        "scenarios": 30,
+        "mean_findings": 29.2,
+        "fd_on_root": 0.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 0.10675132518712892
+      },
+      "TWO_BUGS": {
+        "scenarios": 90,
+        "mean_findings": 54.56666666666667,
+        "fd_on_root": 0.0,
+        "mechanism_confirmed": 1.0,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 0.6655935072661904
+      },
+      "CLEAN": {
+        "scenarios": 30,
+        "mean_findings": 26.333333333333332,
+        "fd_on_root": null,
+        "mechanism_confirmed": null,
+        "false_confirmations_per_scenario": 0.0,
+        "findings_explained": 0.0
+      }
+    }
+  }
+]

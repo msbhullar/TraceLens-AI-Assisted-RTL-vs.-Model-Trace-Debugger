@@ -26,7 +26,7 @@ def _parse_fields(field_str: str) -> dict:
     return fields
 
 
-def parse_line(line: str, source: TraceSource) -> TraceEvent:
+def parse_line(line: str, source: TraceSource, line_no: int | None = None) -> TraceEvent:
     """Parse a single log line into a TraceEvent."""
     stripped = line.strip()
     parts = [p.strip() for p in stripped.split("|")]
@@ -58,6 +58,7 @@ def parse_line(line: str, source: TraceSource) -> TraceEvent:
         state=fields.get("state"),
         note=fields.get("note"),
         raw_line=stripped,
+        line_no=line_no,
     )
 
 
@@ -72,7 +73,7 @@ def parse_log_text(text: str, source: TraceSource) -> List[TraceEvent]:
         if not line or line.startswith("#"):
             continue
         try:
-            events.append(parse_line(line, source))
+            events.append(parse_line(line, source, line_no=line_no))
         except LogParseError as e:
             raise LogParseError(f"Line {line_no}: {e}") from e
     return events
