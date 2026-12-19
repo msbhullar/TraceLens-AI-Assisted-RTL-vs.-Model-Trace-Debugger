@@ -51,3 +51,17 @@ class TestMechanismEval:
         assert summary["overall"]["mechanism_confirmed"] == 1.0
         assert summary["overall"]["false_confirmations_per_scenario"] == 0.0
         assert "CONSTANT_TIME_SHIFT" in mech_md([summary])
+
+
+class TestAgentEval:
+    def test_reference_methods_smoke(self):
+        import anyio
+
+        from evals.agent_eval import build_cases, run_profile
+
+        cases = build_cases(seeds=1, two_bug_seeds=0, clean=1, jitter_ns=0)
+        policy = anyio.run(run_profile, "rule-policy", None, None, cases, 2, 8)
+        fd = anyio.run(run_profile, "fd-rule", None, None, cases, 2, 8)
+        assert policy["top1"] == 1.0 and policy["citation_validity"] == 1.0
+        assert policy["clean_false_alarm"] == 0.0
+        assert fd["report_rate"] == 1.0

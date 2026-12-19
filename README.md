@@ -20,6 +20,7 @@ In hardware validation, engineers run the same test on the RTL and on a TLM refe
 - **First-divergence localization:** orders findings by simulated time and reports the earliest one.
 - **LLM explanation (optional):** sends only the structured findings, never raw logs, to OpenAI `gpt-4o-mini` for a short debug summary.
 - **REST API:** FastAPI `POST /analyze` and `GET /health`.
+- **Investigator agent:** an LLM agent (OpenAI or Claude) that investigates a divergence through the MCP tools, runs deterministic checks, and submits ranked root-cause hypotheses with cited log lines that are verified in code.
 - **MCP server:** the engine, queries and checks as 13 MCP tools, so Claude Desktop, Claude Code or any MCP client can debug traces directly.
 - **Dashboard:** Next.js page to paste two logs and view the findings, first divergence and summary.
 - **Synthetic generators + evaluation harness:** RTL/TLM pairs with labelled injected symptoms, and scenarios driven by real bug *mechanisms* (time shift, byte swap, stale register, state skip, dropped response), scored against ground truth.
@@ -34,6 +35,7 @@ In hardware validation, engineers run the same test on the RTL and on a TLM refe
 | Backend API | Python 3.11+, FastAPI, Uvicorn |
 | Parsing, alignment, detection | Python, Pydantic |
 | LLM explanation | OpenAI Python SDK (`gpt-4o-mini`) |
+| Investigator agent | OpenAI or Anthropic Python SDK, switchable |
 | Frontend | Next.js 16, React 19, Tailwind CSS 4 |
 | MCP server | Official MCP Python SDK (`mcp` 2.x) |
 | Tests and CI | pytest, GitHub Actions |
@@ -61,6 +63,11 @@ backend/
     localization/localizer.py   first divergence + timeline
     llm/explainer.py            optional LLM summary
   mcp_server/                   MCP server (python -m mcp_server)
+  agents/                       Investigator agent (python -m agents)
+    investigator.py             tool-calling loop over the MCP tools
+    llm.py                      OpenAI / Anthropic providers behind one interface
+    schemas.py                  TriageReport / Hypothesis / Evidence
+    policy.py                   rule-based stand-in used by CI (not an LLM)
   evals/                        benchmarks: run_eval.py, mechanism_eval.py
     results/                    latest measured results
   tests/                        pytest suite (runs offline)
@@ -180,6 +187,50 @@ Then try: *"Generate a TraceLens demo scenario with a STATE_SKIP bug and find th
 
 ---
 
+## Investigator agent
+
+The Investigator is a tool-calling loop over the MCP server (through a real MCP client, in-process). It sees only the read-only investigation and check tools, has a budget of 8 tool calls, and must finish by calling `submit_report` with up to 3 ranked hypotheses. Each hypothesis names its mechanism, root transaction, the check that tests it, cited RTL/TLM log lines, a predicted observation and a confidence. Afterwards every cited `(log, line, txn_id)` is checked against the scenario, so invented evidence is flagged.
+
+```bash
+cd backend
+export OPENAI_API_KEY=...            # for --provider openai
+ant auth login                       # or export ANTHROPIC_API_KEY=..., for --provider anthropic
+
+python -m agents --demo STATE_SKIP --provider openai
+python -m agents --demo CONSTANT_TIME_SHIFT BYTE_SWAP --provider anthropic
+python -m agents --rtl run.rtl.log --tlm run.tlm.log --provider openai
+python -m agents --demo STATE_SKIP --provider rule-policy    # no key: scripted reference
+```
+
+| Setting | Default |
+|---|---|
+| `TRACELENS_PROVIDER` | `openai` (or `anthropic`) |
+| `TRACELENS_MODEL` | `gpt-4o-mini` for OpenAI, `claude-opus-5-5` for Anthropic |
+| `TRACELENS_EFFORT` | `medium` (Anthropic only) |
+
+The Anthropic provider enables server-side refusal fallbacks, so a declined request is retried on a fallback model within the same call.
+
+### Agent benchmark
+
+```bash
+cd backend
+python -m evals.agent_eval                                        # references only, no key
+python -m evals.agent_eval --provider openai --out evals/results   # adds the agent (paid API calls)
+```
+
+Reference results without an LLM ([report](backend/evals/results/agent_references.md)), 33 scenarios per profile:
+
+| Metric | First-divergence rule, exact | First-divergence rule, jitter 150 ns | Run every check, exact | Run every check, jitter 150 ns |
+|---|---|---|---|---|
+| Top-1 mechanism | 69.0% | 13.8% | 100.0% | 100.0% |
+| Root transaction | 100.0% | 0.0% | 100.0% | 100.0% |
+| Confidently wrong | 31.0% | 86.2% | 0.0% | 0.0% |
+| Clean false alarm | 0.0% | 100.0% | 0.0% | 0.0% |
+
+Guessing the cause from the first divergence alone breaks down under timing noise. Running every check is perfect here because the check library matches the synthetic bug set exactly; it is an upper reference, not something that carries over to unknown bugs. The LLM agent's numbers go in this table once it has been run with an API key.
+
+---
+
 ## Synthetic logs
 
 Real simulation logs are usually proprietary, so TraceLens ships a generator for a CAN XL / MACsec-style scenario: register reads and writes, bus accesses, packet TX/RX with protocol state, and testbench annotations such as `CRC_ERROR`.
@@ -278,7 +329,7 @@ The suite runs fully offline; the LLM call is mocked.
 1. **Foundation** (done): offline tests, format spec, evaluation harness, CI.
 2. **Bug mechanisms and tool layer** (done): mechanism generator and benchmark, scenario store, queries, deterministic checks.
 3. **MCP server** (done): the engine, queries and checks as MCP tools for Claude Desktop/Code and other MCP clients.
-4. Investigator agent that proposes root-cause hypotheses with cited evidence.
+4. **Investigator agent** (done): OpenAI/Claude agent over the MCP tools with structured, citation-checked hypotheses and a benchmark.
 5. Verifier with deterministic checks, human accept/reject and report writer.
 6. Dashboard upgrade: side-by-side trace view and triage panel.
 7. Batch mode: cluster failures across a regression run by root cause.
