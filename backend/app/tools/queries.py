@@ -205,3 +205,51 @@ def compare_field(scenario: Scenario, txn_id: str, field: str) -> Dict[str, obje
         "in_tlm": bool(tlm),
         "equal": bool(rtl) and bool(tlm) and rtl_v == tlm_v,
     }
+
+
+def get_aligned_trace(scenario: Scenario, limit: int = 2000) -> Dict[str, object]:
+    """
+    RTL and TLM events paired row by row for a side-by-side view, in RTL time
+    order. Unmatched events and annotations get a row with one side empty.
+    Each row lists the mismatch types reported for its transaction.
+    """
+    r = scenario.result
+    a = r.alignment
+    types_by_txn: Dict[str, List[str]] = {}
+    for f in r.findings:
+        for t in f.txn_ids:
+            types_by_txn.setdefault(t, [])
+            mt = _type_value(f.mismatch_type)
+            if mt not in types_by_txn[t]:
+                types_by_txn[t].append(mt)
+
+    rows: List[Dict[str, object]] = []
+
+    def add(rtl: Optional[TraceEvent], tlm: Optional[TraceEvent], kind: str) -> None:
+        ev = rtl or tlm
+        rows.append(
+            {
+                "kind": kind,
+                "t_ns": ev.timestamp_ns,
+                "txn_id": ev.txn_id,
+                "rtl": event_to_dict(rtl) if rtl else None,
+                "tlm": event_to_dict(tlm) if tlm else None,
+                "mismatches": types_by_txn.get(ev.txn_id, []) if kind != "annotation" else [],
+            }
+        )
+
+    for p in a.aligned:
+        add(p.rtl_event, p.tlm_event, "pair")
+    for e in a.missing_in_tlm:
+        add(e, None, "rtl_only")
+    for e in a.extra_in_tlm:
+        add(None, e, "tlm_only")
+    # annotations present in both logs at the same time share a row
+    tlm_ann = {(e.timestamp_ns, e.txn_id, e.note): e for e in a.tlm_annotations}
+    for e in a.rtl_annotations:
+        add(e, tlm_ann.pop((e.timestamp_ns, e.txn_id, e.note), None), "annotation")
+    for e in tlm_ann.values():
+        add(None, e, "annotation")
+    rows.sort(key=lambda row: (row["t_ns"], (row["rtl"] or row["tlm"])["line_no"] or 0))
+    limit = max(1, min(limit, 5000))
+    return {"total": len(rows), "returned": min(len(rows), limit), "rows": rows[:limit]}
