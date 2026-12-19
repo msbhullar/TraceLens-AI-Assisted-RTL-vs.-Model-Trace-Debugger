@@ -27,6 +27,8 @@ jobs:
         run: python -m evals.mechanism_eval --seeds 3 --two-bug-seeds 1 --clean 3
       - name: Agent benchmark smoke run (references, no API key)
         run: python -m evals.agent_eval --seeds 1 --two-bug-seeds 0 --clean 1
+      - name: Triage demo (rule policy, verifier, report)
+        run: python -m agents --demo CONSTANT_TIME_SHIFT STATE_SKIP --provider rule-policy
 
   frontend:
     runs-on: ubuntu-latest

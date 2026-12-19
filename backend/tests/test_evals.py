@@ -65,3 +65,17 @@ class TestAgentEval:
         assert policy["top1"] == 1.0 and policy["citation_validity"] == 1.0
         assert policy["clean_false_alarm"] == 0.0
         assert fd["report_rate"] == 1.0
+
+    def test_verifier_removes_confident_errors_under_jitter(self):
+        import anyio
+
+        from evals.agent_eval import build_cases, run_profile
+
+        cases = build_cases(seeds=1, two_bug_seeds=0, clean=1, jitter_ns=150)
+        fd = anyio.run(run_profile, "fd-rule", None, None, cases, 2, 8)
+        fdv = anyio.run(run_profile, "fd-rule", None, None, cases, 2, 8, True)
+        policy = anyio.run(run_profile, "rule-policy", None, None, cases, 2, 8, True)
+        assert fd["confidently_wrong"] > 0.5
+        assert fdv["confidently_wrong"] == 0.0 and fdv["clean_false_alarm"] == 0.0
+        assert fdv["sent_to_human"] > 0.5
+        assert policy["top1_verified"] == 1.0 and policy["mean_rounds"] == 1.0

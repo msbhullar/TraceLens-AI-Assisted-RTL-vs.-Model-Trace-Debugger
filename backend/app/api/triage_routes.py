@@ -1,0 +1,148 @@
+"""
+Triage endpoints: store a scenario, run the verified triage agent on it,
+read the report, and record the engineer's verdict.
+
+    POST /scenarios                 analyze a log pair (or make a demo) and keep it
+    GET  /scenarios/{id}            summary of a stored scenario
+    POST /triage                    Investigator -> Verifier -> pending_review
+    GET  /triage/{id}               the session, with a Markdown report
+    POST /triage/{id}/verdict       accept | edit | reject (saved as a label)
+"""
+
+from typing import Any, Dict, List, Literal, Optional
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+
+from app.parser.log_parser import LogParseError
+from app.parser.mechanism_generator import BugMechanism, generate_mechanism_pair
+from app.store import ScenarioNotFound, default_store
+from app.tools.queries import get_summary
+
+router = APIRouter()
+
+
+class DemoSpec(BaseModel):
+    mechanisms: List[str] = Field(default_factory=list)
+    seed: int = 1
+    n_frames: int = 12
+
+
+class ScenarioRequest(BaseModel):
+    """Either a log pair (rtl_log + tlm_log) or a demo spec."""
+
+    rtl_log: Optional[str] = None
+    tlm_log: Optional[str] = None
+    timing_threshold_ns: int = 100
+    name: Optional[str] = None
+    demo: Optional[DemoSpec] = None
+
+
+class TriageRequest(BaseModel):
+    scenario_id: str
+    provider: Literal["openai", "anthropic", "claude", "rule-policy"] = "openai"
+    model: Optional[str] = None
+    max_tool_calls: int = Field(8, ge=1, le=30)
+    max_rounds: int = Field(2, ge=1, le=4)
+    verify: bool = True
+
+
+class VerdictRequest(BaseModel):
+    verdict: Literal["accept", "edit", "reject"]
+    mechanism: Optional[str] = None
+    root_txn_id: Optional[str] = None
+    note: Optional[str] = None
+
+
+def _scenario(scenario_id: str):
+    try:
+        return default_store.get(scenario_id)
+    except ScenarioNotFound:
+        raise HTTPException(status_code=404, detail=f"Unknown scenario {scenario_id!r}")
+
+
+def _session(triage_id: str):
+    from agents.triage import default_triage_store
+
+    try:
+        return default_triage_store.get(triage_id)
+    except KeyError:
+        raise HTTPException(status_code=404, detail=f"Unknown triage {triage_id!r}")
+
+
+def _session_payload(session) -> Dict[str, Any]:
+    from agents.triage import default_triage_store
+
+    out = session.to_dict()
+    out["markdown"] = default_triage_store.markdown(session.triage_id)
+    return out
+
+
+@router.post("/scenarios")
+def create_scenario(req: ScenarioRequest) -> Dict[str, Any]:
+    if req.demo is not None:
+        try:
+            mechs = [BugMechanism(m.upper()) for m in req.demo.mechanisms]
+        except ValueError:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Unknown mechanism; choose from {[m.value for m in BugMechanism]}",
+            )
+        rtl, tlm, _labels = generate_mechanism_pair(mechs, n_frames=req.demo.n_frames, seed=req.demo.seed)
+        name = req.name or f"demo seed={req.demo.seed}"
+    elif req.rtl_log is not None and req.tlm_log is not None:
+        rtl, tlm, name = req.rtl_log, req.tlm_log, req.name
+    else:
+        raise HTTPException(status_code=422, detail="Send rtl_log and tlm_log, or a demo spec.")
+    try:
+        scenario = default_store.add(rtl, tlm, req.timing_threshold_ns, name)
+    except LogParseError as e:
+        raise HTTPException(status_code=422, detail=f"Failed to parse log: {e}")
+    return get_summary(scenario)
+
+
+@router.get("/scenarios/{scenario_id}")
+def read_scenario(scenario_id: str) -> Dict[str, Any]:
+    return get_summary(_scenario(scenario_id))
+
+
+@router.post("/triage")
+async def create_triage(req: TriageRequest) -> Dict[str, Any]:
+    from agents.llm import make_provider
+    from agents.policy import RulePolicyProvider
+    from agents.triage import default_triage_store, run_triage
+
+    _scenario(req.scenario_id)
+    try:
+        provider = RulePolicyProvider() if req.provider == "rule-policy" else make_provider(req.provider, req.model)
+    except Exception as e:  # missing SDK or API key
+        raise HTTPException(status_code=503, detail=f"Provider {req.provider!r} unavailable: {e}")
+    session = await run_triage(
+        req.scenario_id,
+        provider,
+        store=default_store,
+        max_tool_calls=req.max_tool_calls,
+        max_rounds=req.max_rounds,
+        verify=req.verify,
+    )
+    default_triage_store.add(session)
+    return _session_payload(session)
+
+
+@router.get("/triage/{triage_id}")
+def read_triage(triage_id: str) -> Dict[str, Any]:
+    return _session_payload(_session(triage_id))
+
+
+@router.post("/triage/{triage_id}/verdict")
+def record_verdict(triage_id: str, req: VerdictRequest) -> Dict[str, Any]:
+    from agents.triage import default_triage_store
+
+    _session(triage_id)
+    try:
+        session = default_triage_store.record_verdict(
+            triage_id, req.verdict, mechanism=req.mechanism, root_txn_id=req.root_txn_id, note=req.note
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    return _session_payload(session)
