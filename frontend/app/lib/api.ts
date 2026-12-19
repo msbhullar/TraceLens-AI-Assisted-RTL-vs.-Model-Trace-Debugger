@@ -108,6 +108,46 @@ export interface TriageSession {
   markdown: string;
 }
 
+export interface BatchMember {
+  scenario_id: string;
+  name: string | null;
+  how: "triaged" | "confirmed" | "clean" | "unconfirmed";
+  root_txn_ids: string[];
+  variants: string[];
+  triage_id: string | null;
+  coverage: number | null;
+}
+
+export interface BatchCluster {
+  cluster_id: string;
+  label: string;
+  mechanisms: string[];
+  size: number;
+  members: BatchMember[];
+  representative_triage_ids: string[];
+  variants: Record<string, number>;
+}
+
+export interface BatchResult {
+  batch_id: string;
+  provider: string;
+  model: string;
+  scenarios: number;
+  agent_runs: number;
+  confirmed_in_code: number;
+  seconds: number;
+  clusters: BatchCluster[];
+  markdown: string;
+}
+
+export interface BatchInput {
+  pairs?: { name: string; rtl_log: string; tlm_log: string }[];
+  demo?: { tests: number; seed: number; jitter_ns: number };
+  provider: string;
+  model?: string;
+  max_agent_runs?: number;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
@@ -135,6 +175,9 @@ export type ScenarioInput =
 export const api = {
   createScenario: (body: ScenarioInput) =>
     request<ScenarioSummary>("/scenarios", { method: "POST", body: JSON.stringify(body) }),
+  scenario: (id: string) => request<ScenarioSummary>(`/scenarios/${id}`),
+  getTriage: (id: string) => request<TriageSession>(`/triage/${id}`),
+  batch: (body: BatchInput) => request<BatchResult>("/batches", { method: "POST", body: JSON.stringify(body) }),
   trace: (id: string) => request<{ total: number; rows: TraceRow[] }>(`/scenarios/${id}/trace`),
   triage: (body: { scenario_id: string; provider: string; model?: string; verify?: boolean }) =>
     request<TriageSession>("/triage", { method: "POST", body: JSON.stringify(body) }),

@@ -9,6 +9,8 @@ read the report, and record the engineer's verdict.
     POST /triage                    Investigator -> Verifier -> pending_review
     GET  /triage/{id}               the session, with a Markdown report
     POST /triage/{id}/verdict       accept | edit | reject (saved as a label)
+    POST /batches                   cluster many log pairs (a regression run) by root cause
+    GET  /batches/{id}              a batch result
 """
 
 from typing import Any, Dict, List, Literal, Optional
@@ -47,6 +49,30 @@ class TriageRequest(BaseModel):
     max_tool_calls: int = Field(8, ge=1, le=30)
     max_rounds: int = Field(2, ge=1, le=4)
     verify: bool = True
+
+
+class LogPair(BaseModel):
+    name: Optional[str] = None
+    rtl_log: str
+    tlm_log: str
+
+
+class DemoRegression(BaseModel):
+    tests: int = Field(30, ge=1, le=500)
+    seed: int = 7
+    jitter_ns: int = Field(0, ge=0, le=1000)
+
+
+class BatchRequest(BaseModel):
+    """Any mix of stored scenario ids, uploaded log pairs, and a synthetic regression."""
+
+    scenario_ids: List[str] = Field(default_factory=list)
+    pairs: List[LogPair] = Field(default_factory=list)
+    demo: Optional[DemoRegression] = None
+    timing_threshold_ns: int = 100
+    provider: Literal["openai", "anthropic", "claude", "rule-policy"] = "rule-policy"
+    model: Optional[str] = None
+    max_agent_runs: int = Field(20, ge=1, le=200)
 
 
 class VerdictRequest(BaseModel):
@@ -160,3 +186,57 @@ def record_verdict(triage_id: str, req: VerdictRequest) -> Dict[str, Any]:
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     return _session_payload(session)
+
+
+def _batch_payload(batch) -> Dict[str, Any]:
+    from agents.batch import render_markdown
+
+    out = batch.to_dict()
+    out["markdown"] = render_markdown(batch)
+    return out
+
+
+@router.post("/batches")
+async def create_batch(req: BatchRequest) -> Dict[str, Any]:
+    from agents.batch import default_batch_store, run_batch
+    from agents.llm import make_provider
+    from agents.policy import RulePolicyProvider
+    from agents.triage import default_triage_store
+
+    ids = [_scenario(sid).scenario_id for sid in req.scenario_ids]
+    try:
+        for i, pair in enumerate(req.pairs):
+            ids.append(default_store.add(pair.rtl_log, pair.tlm_log, req.timing_threshold_ns, pair.name or f"pair {i + 1}").scenario_id)
+    except LogParseError as e:
+        raise HTTPException(status_code=422, detail=f"Failed to parse log: {e}")
+    if req.demo is not None:
+        from evals.batch_eval import build_run
+
+        for t in build_run(req.demo.tests, req.demo.jitter_ns, req.demo.seed):
+            ids.append(default_store.add(t["rtl"], t["tlm"], req.timing_threshold_ns, f"{t['name']} [{t['truth']}]").scenario_id)
+    if not ids:
+        raise HTTPException(status_code=422, detail="Send scenario_ids, pairs, or a demo spec.")
+
+    if req.provider == "rule-policy":
+        factory = RulePolicyProvider
+    else:
+        try:
+            make_provider(req.provider, req.model)
+        except Exception as e:
+            raise HTTPException(status_code=503, detail=f"Provider {req.provider!r} unavailable: {e}")
+        factory = lambda: make_provider(req.provider, req.model)  # noqa: E731
+    batch = await run_batch(
+        ids, factory, store=default_store, triage_store=default_triage_store, max_agent_runs=req.max_agent_runs
+    )
+    default_batch_store.add(batch)
+    return _batch_payload(batch)
+
+
+@router.get("/batches/{batch_id}")
+def read_batch(batch_id: str) -> Dict[str, Any]:
+    from agents.batch import default_batch_store
+
+    try:
+        return _batch_payload(default_batch_store.get(batch_id))
+    except KeyError:
+        raise HTTPException(status_code=404, detail=f"Unknown batch {batch_id!r}")

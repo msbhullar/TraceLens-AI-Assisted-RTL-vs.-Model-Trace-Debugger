@@ -1,0 +1,68 @@
+{
+  "config": {
+    "tests": 60,
+    "seed": 7,
+    "provider": "rule-policy",
+    "model": null
+  },
+  "results": {
+    "0": {
+      "first-divergence": {
+        "tests": 60,
+        "label_accuracy": 0.8833333333333333,
+        "wrong_confirmed": 0.11666666666666667,
+        "unconfirmed": 0.0,
+        "ari": 0.8117437843541003,
+        "clusters": 6,
+        "agent_runs_per_test": 0.0
+      },
+      "triage-every-test": {
+        "tests": 60,
+        "label_accuracy": 1.0,
+        "wrong_confirmed": 0.0,
+        "unconfirmed": 0.0,
+        "ari": 1.0,
+        "clusters": 8,
+        "agent_runs_per_test": 0.95
+      },
+      "supervisor": {
+        "tests": 60,
+        "label_accuracy": 1.0,
+        "wrong_confirmed": 0.0,
+        "unconfirmed": 0.0,
+        "ari": 1.0,
+        "clusters": 8,
+        "agent_runs_per_test": 0.11666666666666667
+      }
+    },
+    "150": {
+      "first-divergence": {
+        "tests": 60,
+        "label_accuracy": 0.18333333333333332,
+        "wrong_confirmed": 0.8166666666666667,
+        "unconfirmed": 0.0,
+        "ari": 0.0,
+        "clusters": 1,
+        "agent_runs_per_test": 0.0
+      },
+      "triage-every-test": {
+        "tests": 60,
+        "label_accuracy": 0.95,
+        "wrong_confirmed": 0.0,
+        "unconfirmed": 0.05,
+        "ari": 0.9936818959547477,
+        "clusters": 7,
+        "agent_runs_per_test": 1.0
+      },
+      "supervisor": {
+        "tests": 60,
+        "label_accuracy": 0.95,
+        "wrong_confirmed": 0.0,
+        "unconfirmed": 0.05,
+        "ari": 0.9936818959547477,
+        "clusters": 7,
+        "agent_runs_per_test": 0.16666666666666666
+      }
+    }
+  }
+}
