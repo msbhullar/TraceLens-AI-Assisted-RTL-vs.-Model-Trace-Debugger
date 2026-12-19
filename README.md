@@ -20,6 +20,7 @@ In hardware validation, engineers run the same test on the RTL and on a TLM refe
 - **First-divergence localization:** orders findings by simulated time and reports the earliest one.
 - **LLM explanation (optional):** sends only the structured findings, never raw logs, to OpenAI `gpt-4o-mini` for a short debug summary.
 - **REST API:** FastAPI `POST /analyze` and `GET /health`.
+- **MCP server:** the engine, queries and checks as 13 MCP tools, so Claude Desktop, Claude Code or any MCP client can debug traces directly.
 - **Dashboard:** Next.js page to paste two logs and view the findings, first divergence and summary.
 - **Synthetic generators + evaluation harness:** RTL/TLM pairs with labelled injected symptoms, and scenarios driven by real bug *mechanisms* (time shift, byte swap, stale register, state skip, dropped response), scored against ground truth.
 - **Tool layer:** read-only queries and deterministic root-cause checks over an analyzed scenario, the building blocks for the MCP server and triage agents.
@@ -34,6 +35,7 @@ In hardware validation, engineers run the same test on the RTL and on a TLM refe
 | Parsing, alignment, detection | Python, Pydantic |
 | LLM explanation | OpenAI Python SDK (`gpt-4o-mini`) |
 | Frontend | Next.js 16, React 19, Tailwind CSS 4 |
+| MCP server | Official MCP Python SDK (`mcp` 2.x) |
 | Tests and CI | pytest, GitHub Actions |
 
 ---
@@ -58,6 +60,7 @@ backend/
     detection/detector.py       7 mismatch categories
     localization/localizer.py   first divergence + timeline
     llm/explainer.py            optional LLM summary
+  mcp_server/                   MCP server (python -m mcp_server)
   evals/                        benchmarks: run_eval.py, mechanism_eval.py
     results/                    latest measured results
   tests/                        pytest suite (runs offline)
@@ -132,6 +135,48 @@ curl -s http://127.0.0.1:8000/analyze \
 ```
 
 The response holds `total_findings`, `first_divergence`, the time-ordered `timeline` and an optional `explanation`.
+
+---
+
+## Use TraceLens over MCP
+
+`backend/mcp_server` exposes TraceLens as an [MCP](https://modelcontextprotocol.io) server. Every tool is read-only over the deterministic engine and returns small JSON results.
+
+| Group | Tools |
+|---|---|
+| Load | `analyze_logs` (text), `analyze_log_files` (paths), `generate_demo_scenario` |
+| Investigate | `list_scenarios`, `get_summary`, `get_first_divergence`, `list_findings`, `get_window`, `get_register_history`, `get_state_trace`, `compare_field` |
+| Confirm | `list_checks`, `run_check` |
+
+It also serves resources (`tracelens://scenarios/{id}/rtl`, `/tlm`, `/summary`) and a `triage_divergence` prompt.
+
+```bash
+cd backend
+python -m mcp_server                              # stdio
+python -m mcp_server --transport streamable-http  # http://127.0.0.1:8001/mcp
+```
+
+**Claude Desktop:** add this to `claude_desktop_config.json`, with your own paths:
+
+```json
+{
+  "mcpServers": {
+    "tracelens": {
+      "command": "/absolute/path/to/backend/.venv/bin/python",
+      "args": ["-m", "mcp_server"],
+      "env": { "PYTHONPATH": "/absolute/path/to/backend" }
+    }
+  }
+}
+```
+
+**Claude Code:**
+
+```bash
+claude mcp add tracelens -e PYTHONPATH=/absolute/path/to/backend -- /absolute/path/to/backend/.venv/bin/python -m mcp_server
+```
+
+Then try: *"Generate a TraceLens demo scenario with a STATE_SKIP bug and find the root cause."*
 
 ---
 
@@ -232,7 +277,7 @@ The suite runs fully offline; the LLM call is mocked.
 
 1. **Foundation** (done): offline tests, format spec, evaluation harness, CI.
 2. **Bug mechanisms and tool layer** (done): mechanism generator and benchmark, scenario store, queries, deterministic checks.
-3. MCP server exposing the engine as tools for Claude Desktop/Code and other MCP clients.
+3. **MCP server** (done): the engine, queries and checks as MCP tools for Claude Desktop/Code and other MCP clients.
 4. Investigator agent that proposes root-cause hypotheses with cited evidence.
 5. Verifier with deterministic checks, human accept/reject and report writer.
 6. Dashboard upgrade: side-by-side trace view and triage panel.
