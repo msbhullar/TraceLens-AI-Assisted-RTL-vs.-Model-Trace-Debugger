@@ -4,18 +4,7 @@ import { useMemo, useState } from "react";
 import type { TraceEvent, TraceRow } from "../lib/api";
 
 const CONTEXT = 2;
-
-function fields(ev: TraceEvent): string {
-  if (ev.event_type === "ANNOTATION") return ev.note ?? "";
-  return [
-    ev.addr && `addr=${ev.addr}`,
-    ev.data && `data=${ev.data}`,
-    ev.mode && `mode=${ev.mode}`,
-    ev.state && `state=${ev.state}`,
-  ]
-    .filter(Boolean)
-    .join(" ");
-}
+const FIELD_KEYS = ["addr", "data", "mode", "state"] as const;
 
 function differs(row: TraceRow, key: keyof TraceEvent): boolean {
   return !!row.rtl && !!row.tlm && row.rtl[key] !== row.tlm[key];
@@ -38,10 +27,14 @@ function Cell({ row, side }: { row: TraceRow; side: "rtl" | "tlm" }) {
         {ev.event_type}
       </td>
       <td className="px-2 py-1 text-gray-300">
-        <span className={differs(row, "data") || differs(row, "state") ? "text-amber-300" : ""}>
-          {fields(ev)}
-        </span>
-        <span className="text-gray-600"> L{ev.line_no}</span>
+        {ev.event_type === "ANNOTATION"
+          ? `${ev.note ?? ""} `
+          : FIELD_KEYS.filter((k) => ev[k] !== undefined).map((k) => (
+              <span key={k} className={differs(row, k) ? "text-amber-300 font-semibold" : ""}>
+                {k}={ev[k]}{" "}
+              </span>
+            ))}
+        <span className="text-gray-600">L{ev.line_no}</span>
       </td>
     </>
   );

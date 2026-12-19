@@ -71,15 +71,16 @@ backend/
     verifier.py                 deterministic checks on every hypothesis
     report.py                   Markdown triage report
     triage.py                   investigate -> verify -> retry -> human review, verdict labels
+    batch.py                    Supervisor: cluster a regression run (python -m agents.batch)
     llm.py                      OpenAI / Anthropic providers behind one interface
     schemas.py                  TriageReport / Hypothesis / Evidence
     policy.py                   rule-based stand-in used by CI (not an LLM)
-  evals/                        benchmarks: run_eval.py, mechanism_eval.py, agent_eval.py
+  evals/                        benchmarks: run_eval.py, mechanism_eval.py, agent_eval.py, batch_eval.py
     results/                    latest measured results
   tests/                        pytest suite (runs offline)
 frontend/
   app/page.tsx                  dashboard: load -> triage -> verdict, trace view
-  app/ui/                       ScenarioInput, SummaryBar, TriagePanel, TraceView
+  app/ui/                       ScenarioInput, SummaryBar, TriagePanel, TraceView, BatchPanel
   app/lib/api.ts                typed client for the backend
 docs/
   log_format.md                 log format and mismatch categories
@@ -277,6 +278,53 @@ Reference results without an LLM ([report](backend/evals/results/agent_reference
 
 The verifier can't make a weak guesser smarter, but it stops it from being confidently wrong: under timing noise, confident errors drop from 86% to 0% and the uncertain cases go to a human instead. Running every check is perfect here because the check library matches the synthetic bug set exactly; it is an upper reference, not something that carries over to unknown bugs. The LLM agent's numbers go in this table once it has been run with an API key.
 
+## Batch mode: cluster a regression run
+
+A nightly regression can fail hundreds of tests that share a few real bugs. The Supervisor (`agents/batch.py`) groups them by verified root cause without running the agent on every test:
+
+1. Pre-group in code by fingerprint (the set of mismatch types). Tests with no findings go straight to CLEAN.
+2. Triage one representative per group with the Investigator and Verifier.
+3. Re-run the representative's verified checks on every other member, in code. A member joins the cluster only if those checks pass, explain about as much as on the representative, and exactly the same library checks pass on both, so a test with an extra bug isn't folded in.
+4. Members that don't confirm get their own agent run, up to `max_agent_runs`; the rest are marked unconfirmed for a human.
+
+Inside a cluster the check details (register, skipped state, delay, annotation) are listed as variants.
+
+```bash
+cd backend
+python -m agents.batch --dir path/to/regress/            # <test>.rtl.log + <test>.tlm.log pairs
+python -m agents.batch --demo 40 --jitter 150            # synthetic run, rule policy, no key
+python -m agents.batch --dir regress/ --provider anthropic --max-agent-runs 10
+```
+
+API: `POST /batches` takes any mix of `scenario_ids`, uploaded `pairs` and a `demo` spec and returns the clusters plus a Markdown summary. `GET /batches/{id}` returns a stored batch. In the dashboard, open **Regression run**, upload all the log files at once, and click **Open** on any test to see its trace and triage.
+
+![Regression run view](docs/images/batch.png)
+
+### Batch benchmark
+
+```bash
+python -m evals.batch_eval                    # rule policy, no key
+python -m evals.batch_eval --provider openai  # LLM agent (paid API calls)
+```
+
+60-test synthetic regression with a skewed bug mix (a few bugs hit many tests, 10% clean). Full report: [batch_references.md](backend/evals/results/batch_references.md).
+
+| Metric | Group by first divergence | Triage every test | Supervisor |
+|---|---|---|---|
+| **Exact timestamps** | | | |
+| Label accuracy | 88.3% | 100.0% | 100.0% |
+| Wrong confirmed | 11.7% | 0.0% | 0.0% |
+| ARI vs ground truth | 0.81 | 1.00 | 1.00 |
+| Agent runs per test | 0 | 0.95 | **0.12** |
+| **TLM jitter 0-150 ns** | | | |
+| Label accuracy | 18.3% | 95.0% | 95.0% |
+| Wrong confirmed | 81.7% | 0.0% | 0.0% |
+| Unconfirmed (to a human) | 0.0% | 5.0% | 5.0% |
+| ARI vs ground truth | 0.00 | 0.99 | 0.99 |
+| Agent runs per test | 0 | 1.00 | **0.17** |
+
+The Supervisor groups exactly as well as triaging every test, with 6-8x fewer agent runs, which is what keeps an LLM-backed batch affordable. Under jitter, the unconfirmed 5% are the clean tests: timing noise alone matches no check, so they go to a human instead of being labelled.
+
 ---
 
 ## Synthetic logs
@@ -380,7 +428,7 @@ The suite runs fully offline; the LLM call is mocked.
 4. **Investigator agent** (done): OpenAI/Claude agent over the MCP tools with structured, citation-checked hypotheses and a benchmark.
 5. **Verifier, report and human review** (done): every hypothesis checked in code, retry with feedback, Markdown report, accept/edit/reject saved as labels.
 6. **Dashboard upgrade** (done): upload/paste/demo input, triage panel with verifier badges and verdicts, side-by-side trace view.
-7. Batch mode: cluster failures across a regression run by root cause.
+7. **Batch mode** (done): Supervisor clusters a regression run by verified root cause with one agent run per bug, plus a benchmark and dashboard view.
 8. Trace from real open-source RTL (Verilator + cocotb) against a Python reference model.
 9. Docker Compose, hosted demo and walkthrough.
 
