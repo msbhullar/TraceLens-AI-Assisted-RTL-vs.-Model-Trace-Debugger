@@ -56,6 +56,28 @@ jobs:
         working-directory: backend
         run: python -m evals.rtl_eval --check
 
+  docker:
+    # Build both images, start the stack, and run a triage through the dashboard's API proxy.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Smoke test through the frontend proxy
+        run: |
+          curl -fsS http://localhost:3000/api/health
+          curl -fsS http://localhost:3000/api/examples | grep -q state_skip
+          SID=$(curl -fsS -X POST http://localhost:3000/api/scenarios -H 'content-type: application/json' \
+                  -d '{"example": "state_skip"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["scenario_id"])')
+          curl -fsS -X POST http://localhost:3000/api/triage -H 'content-type: application/json' \
+               -d "{\"scenario_id\": \"$SID\", \"provider\": \"rule-policy\"}" | grep -q '"top_verified":true'
+          curl -fsS http://localhost:3000/ | grep -q TraceLens
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
+      - run: docker compose down -v
+        if: always()
+
   frontend:
     runs-on: ubuntu-latest
     defaults:

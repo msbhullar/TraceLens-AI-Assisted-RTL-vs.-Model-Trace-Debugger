@@ -6,6 +6,14 @@ An AI-assisted simulation trace debugger. TraceLens compares an RTL simulation l
 
 ![TraceLens dashboard: verified triage report next to the side-by-side RTL/TLM trace](docs/images/dashboard.png)
 
+## Quick start
+
+```bash
+docker compose up --build        # dashboard on http://localhost:3000, API on :8000
+```
+
+No API key needed. Pick **Real RTL example**, then **Analyze**, then **Run triage agent**. For a guided demo, see [docs/walkthrough.md](docs/walkthrough.md). To use OpenAI or Claude for the agent, copy `.env.example` to `.env` and add a key. Add the MCP server on :8001 with `docker compose --profile mcp up --build`.
+
 ---
 
 ## The problem
@@ -40,7 +48,9 @@ In hardware validation, engineers run the same test on the RTL and on a TLM refe
 | Investigator agent | OpenAI or Anthropic Python SDK, switchable |
 | Frontend | Next.js 16, React 19, Tailwind CSS 4 |
 | MCP server | Official MCP Python SDK (`mcp` 2.x) |
-| Tests and CI | pytest, GitHub Actions |
+| RTL simulation | Verilog, cocotb 2.x, Icarus Verilog (or Verilator 5.036+) |
+| Packaging | Docker, Docker Compose |
+| Tests and CI | pytest, GitHub Actions (backend, frontend, RTL re-simulation, Docker stack) |
 
 ---
 
@@ -83,7 +93,9 @@ rtl/
   tb/                           cocotb testbench, reference model, stimulus
   run.py                        simulate and write trace pairs + manifest
   traces/                       committed RTL/TLM trace pairs
+docker-compose.yml              dashboard + API (+ MCP server with --profile mcp)
 frontend/
+  app/api/[...path]/route.ts    same-origin proxy to the backend (BACKEND_URL)
   app/page.tsx                  dashboard: load -> triage -> verdict, trace view
   app/ui/                       ScenarioInput, SummaryBar, TriagePanel, TraceView, BatchPanel
   app/lib/api.ts                typed client for the backend
@@ -144,8 +156,8 @@ Without a key, `/analyze` still returns all findings and reports the explanation
 cd frontend
 npm install
 npm run dev
-# open http://localhost:3000 (expects the backend on http://127.0.0.1:8000;
-# set NEXT_PUBLIC_API_URL at build time to point elsewhere)
+# open http://localhost:3000. The page calls /api/*, which the Next.js server
+# proxies to BACKEND_URL (default http://127.0.0.1:8000, read at runtime)
 ```
 
 Start with **Demo bug**, pick one or two mechanisms, click **Analyze**, then **Run triage agent**. The rule policy needs no API key; OpenAI and Claude need the backend to have `OPENAI_API_KEY` or Anthropic credentials. Clicking any transaction, evidence chip or the root transaction scrolls the trace to it.
@@ -468,7 +480,7 @@ The suite runs fully offline; the LLM call is mocked.
 6. **Dashboard upgrade** (done): upload/paste/demo input, triage panel with verifier badges and verdicts, side-by-side trace view.
 7. **Batch mode** (done): Supervisor clusters a regression run by verified root cause with one agent run per bug, plus a benchmark and dashboard view.
 8. **Real RTL traces** (done): Verilog design simulated with cocotb against a Python reference model with switchable bugs; committed, reproducible traces; CI re-simulates and checks TraceLens's answers.
-9. Docker Compose, hosted demo and walkthrough.
+9. **Docker Compose and walkthrough** (done): two-container stack with healthchecks, a same-origin API proxy, real-RTL examples in the UI, a CI smoke test of the stack, and a 5-minute demo script.
 
 ---
 

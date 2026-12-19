@@ -19,7 +19,8 @@ function Cell({ row, side }: { row: TraceRow; side: "rtl" | "tlm" }) {
       </td>
     );
   }
-  const timeClass = differs(row, "t_ns") ? "text-amber-300 font-semibold" : "text-gray-500";
+  // small timing differences are normal model noise; highlight only reported timing mismatches
+  const timeClass = row.mismatches.includes("TIMING_MISMATCH") ? "text-amber-300 font-semibold" : "text-gray-500";
   return (
     <>
       <td className={`px-2 py-1 tabular-nums ${timeClass}`}>{ev.t_ns}</td>
@@ -152,7 +153,7 @@ export default function TraceView({
         </table>
       </div>
       <p className="text-xs text-gray-500 mt-2">
-        {visible.length} of {rows.length} rows. Amber values differ between RTL and TLM. Click a transaction to focus it.
+        {visible.length} of {rows.length} rows. Amber values differ between RTL and TLM (timestamps only when beyond the timing threshold). Click a transaction to focus it.
       </p>
     </section>
   );

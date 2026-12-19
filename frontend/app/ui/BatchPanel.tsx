@@ -50,7 +50,7 @@ export default function BatchPanel({
   onRun: (input: BatchInput) => void;
   onOpen: (member: BatchMember) => void;
 }) {
-  const [mode, setMode] = useState<"demo" | "upload">("demo");
+  const [mode, setMode] = useState<"demo" | "rtl" | "upload">("demo");
   const [tests, setTests] = useState(40);
   const [jitter, setJitter] = useState(0);
   const [seed, setSeed] = useState(7);
@@ -69,7 +69,13 @@ export default function BatchPanel({
 
   function run() {
     const base = { provider, max_agent_runs: maxRuns };
-    onRun(mode === "demo" ? { ...base, demo: { tests, seed, jitter_ns: jitter } } : { ...base, pairs });
+    onRun(
+      mode === "demo"
+        ? { ...base, demo: { tests, seed, jitter_ns: jitter } }
+        : mode === "rtl"
+          ? { ...base, rtl_regression: true }
+          : { ...base, pairs },
+    );
   }
 
   function download() {
@@ -97,13 +103,13 @@ export default function BatchPanel({
         <div className="flex items-center justify-between">
           <h2 className="font-semibold">Cluster a regression run by root cause</h2>
           <div className="flex gap-1 bg-gray-950 rounded-lg p-1">
-            {(["demo", "upload"] as const).map((m) => (
+            {(["demo", "rtl", "upload"] as const).map((m) => (
               <button
                 key={m}
                 onClick={() => setMode(m)}
                 className={`px-3 py-1.5 text-sm rounded-md ${mode === m ? "bg-gray-800 text-white" : "text-gray-400 hover:text-gray-200"}`}
               >
-                {m === "demo" ? "Synthetic run" : "Upload log pairs"}
+                {m === "demo" ? "Synthetic run" : m === "rtl" ? "Simulated RTL run" : "Upload log pairs"}
               </button>
             ))}
           </div>
@@ -114,7 +120,12 @@ export default function BatchPanel({
           tests that don&apos;t confirm get their own agent run.
         </p>
 
-        {mode === "demo" ? (
+        {mode === "rtl" ? (
+          <p className="text-sm text-gray-300">
+            24 tests from simulating the Verilog <code>pkt_filter</code> design with cocotb, each compared against the
+            reference model with one or two known bugs (or none).
+          </p>
+        ) : mode === "demo" ? (
           <div className="flex flex-wrap gap-4 text-sm text-gray-400">
             <label className="flex items-center gap-2">Tests {num(tests, setTests)}</label>
             <label className="flex items-center gap-2">TLM jitter (ns) {num(jitter, setJitter)}</label>
