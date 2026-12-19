@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { MECHANISMS, type ScenarioInput as Input } from "../lib/api";
+import { api, MECHANISMS, type RtlExample, type ScenarioInput as Input } from "../lib/api";
 
-type Mode = "demo" | "upload" | "paste";
+type Mode = "demo" | "rtl" | "upload" | "paste";
 
 const label = (m: string) => m.toLowerCase().replace(/_/g, " ");
 
@@ -22,6 +22,21 @@ export default function ScenarioInput({
   const [tlm, setTlm] = useState("");
   const [rtlName, setRtlName] = useState<string | null>(null);
   const [tlmName, setTlmName] = useState<string | null>(null);
+  const [examples, setExamples] = useState<RtlExample[] | null>(null);
+  const [example, setExample] = useState("state_skip");
+  const [exampleError, setExampleError] = useState<string | null>(null);
+
+  async function openRtl() {
+    setMode("rtl");
+    if (examples) return;
+    try {
+      const r = await api.examples();
+      setExamples(r.examples);
+      if (r.examples.length && !r.examples.some((e) => e.name === example)) setExample(r.examples[0].name);
+    } catch (e) {
+      setExampleError(e instanceof Error ? e.message : "Could not load examples");
+    }
+  }
 
   function toggle(m: string) {
     setMechs((cur) => (cur.includes(m) ? cur.filter((x) => x !== m) : [...cur, m]));
@@ -42,6 +57,8 @@ export default function ScenarioInput({
   function submit() {
     if (mode === "demo") {
       onSubmit({ demo: { mechanisms: mechs, seed }, timing_threshold_ns: threshold });
+    } else if (mode === "rtl") {
+      onSubmit({ example, timing_threshold_ns: threshold });
     } else {
       onSubmit({
         rtl_log: rtl,
@@ -52,11 +69,11 @@ export default function ScenarioInput({
     }
   }
 
-  const ready = mode === "demo" || (rtl.trim() !== "" && tlm.trim() !== "");
+  const ready = mode === "demo" || (mode === "rtl" ? !!examples?.length : rtl.trim() !== "" && tlm.trim() !== "");
   const tab = (m: Mode, text: string) => (
     <button
       key={m}
-      onClick={() => setMode(m)}
+      onClick={() => (m === "rtl" ? openRtl() : setMode(m))}
       className={`px-3 py-1.5 text-sm rounded-md ${
         mode === m ? "bg-gray-800 text-white" : "text-gray-400 hover:text-gray-200"
       }`}
@@ -71,6 +88,7 @@ export default function ScenarioInput({
         <h2 className="font-semibold">1. Load a scenario</h2>
         <div className="flex gap-1 bg-gray-950 rounded-lg p-1">
           {tab("demo", "Demo bug")}
+          {tab("rtl", "Real RTL example")}
           {tab("upload", "Upload logs")}
           {tab("paste", "Paste logs")}
         </div>
@@ -105,6 +123,33 @@ export default function ScenarioInput({
               className="w-20 bg-gray-950 border border-gray-700 rounded px-2 py-1 text-gray-100"
             />
           </label>
+        </div>
+      )}
+
+      {mode === "rtl" && (
+        <div className="space-y-3">
+          <p className="text-sm text-gray-400">
+            Traces from simulating the Verilog <code>pkt_filter</code> design with cocotb, compared against a Python
+            reference model with a known bug switched on (see <code>rtl/</code>).
+          </p>
+          {exampleError && <p className="text-sm text-red-300">{exampleError}</p>}
+          {examples && (
+            <div className="flex flex-wrap gap-2">
+              {examples.map((e) => (
+                <button
+                  key={e.name}
+                  onClick={() => setExample(e.name)}
+                  className={`px-3 py-1 rounded-full text-sm border ${
+                    example === e.name
+                      ? "bg-blue-600/20 border-blue-500 text-blue-200"
+                      : "border-gray-700 text-gray-400 hover:border-gray-500"
+                  }`}
+                >
+                  {label(e.name)}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

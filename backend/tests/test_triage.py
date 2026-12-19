@@ -204,3 +204,14 @@ def test_api_trace_and_findings(client):
     findings = client.get(f"/scenarios/{sid}/findings").json()
     assert findings["total"] == len(findings["findings"]) > 0
     assert client.get("/scenarios/s_missing/trace").status_code == 404
+
+
+def test_api_rtl_examples(client):
+    ex = client.get("/examples").json()
+    names = {e["name"] for e in ex["examples"]}
+    assert "state_skip" in names and ex["regression_tests"] == 24
+    s = client.post("/scenarios", json={"example": "state_skip"}).json()
+    assert s["findings_by_type"] == {"STATE_MISMATCH": 12}
+    assert client.post("/scenarios", json={"example": "nope"}).status_code == 404
+    b = client.post("/batches", json={"rtl_regression": True}).json()
+    assert b["scenarios"] == 24 and b["agent_runs"] <= 8

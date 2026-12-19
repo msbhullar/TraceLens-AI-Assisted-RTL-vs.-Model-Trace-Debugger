@@ -1,6 +1,8 @@
 // Typed client for the TraceLens backend.
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
+// Same-origin proxy (app/api/[...path]/route.ts) by default; set NEXT_PUBLIC_API_URL at build time to call a
+// backend directly instead.
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export const MECHANISMS = [
   "CONSTANT_TIME_SHIFT",
@@ -140,7 +142,13 @@ export interface BatchResult {
   markdown: string;
 }
 
+export interface RtlExample {
+  name: string;
+  model_bugs: string[];
+}
+
 export interface BatchInput {
+  rtl_regression?: boolean;
   pairs?: { name: string; rtl_log: string; tlm_log: string }[];
   demo?: { tests: number; seed: number; jitter_ns: number };
   provider: string;
@@ -156,7 +164,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
     });
   } catch {
-    throw new Error(`Can't reach the backend at ${API_URL}. Is uvicorn running?`);
+    throw new Error(`Can't reach ${API_URL}. Is the frontend server running?`);
   }
   if (!res.ok) {
     const body = await res.json().catch(() => null);
@@ -170,11 +178,13 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export type ScenarioInput =
   | { rtl_log: string; tlm_log: string; name?: string; timing_threshold_ns?: number }
+  | { example: string; timing_threshold_ns?: number }
   | { demo: { mechanisms: string[]; seed: number }; timing_threshold_ns?: number };
 
 export const api = {
   createScenario: (body: ScenarioInput) =>
     request<ScenarioSummary>("/scenarios", { method: "POST", body: JSON.stringify(body) }),
+  examples: () => request<{ simulator: string | null; examples: RtlExample[]; regression_tests: number }>("/examples"),
   scenario: (id: string) => request<ScenarioSummary>(`/scenarios/${id}`),
   getTriage: (id: string) => request<TriageSession>(`/triage/${id}`),
   batch: (body: BatchInput) => request<BatchResult>("/batches", { method: "POST", body: JSON.stringify(body) }),

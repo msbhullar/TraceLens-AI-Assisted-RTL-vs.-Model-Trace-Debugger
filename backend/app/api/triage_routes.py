@@ -2,7 +2,8 @@
 Triage endpoints: store a scenario, run the verified triage agent on it,
 read the report, and record the engineer's verdict.
 
-    POST /scenarios                 analyze a log pair (or make a demo) and keep it
+    GET  /examples                  traces from the simulated Verilog design (rtl/traces)
+    POST /scenarios                 analyze a log pair (or a demo, or an RTL example) and keep it
     GET  /scenarios/{id}            summary of a stored scenario
     GET  /scenarios/{id}/trace      RTL and TLM side by side, row per event
     GET  /scenarios/{id}/findings   time-ordered findings
@@ -13,6 +14,9 @@ read the report, and record the engineer's verdict.
     GET  /batches/{id}              a batch result
 """
 
+import json
+import os
+from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional
 
 from fastapi import APIRouter, HTTPException
@@ -24,6 +28,21 @@ from app.store import ScenarioNotFound, default_store
 from app.tools.queries import finding_to_dict, get_aligned_trace, get_summary
 
 router = APIRouter()
+
+RTL_TRACES = Path(os.environ.get("TRACELENS_RTL_TRACES", Path(__file__).resolve().parents[3] / "rtl" / "traces"))
+
+
+def _rtl_manifest() -> Dict[str, Any]:
+    path = RTL_TRACES / "manifest.json"
+    if not path.exists():
+        return {"simulator": None, "traces": {}}
+    return json.loads(path.read_text())
+
+
+def _rtl_pair(name: str) -> tuple:
+    if name not in _rtl_manifest()["traces"]:
+        raise HTTPException(status_code=404, detail=f"Unknown RTL example {name!r}")
+    return (RTL_TRACES / f"{name}.rtl.log").read_text(), (RTL_TRACES / f"{name}.tlm.log").read_text()
 
 
 class DemoSpec(BaseModel):
@@ -40,6 +59,7 @@ class ScenarioRequest(BaseModel):
     timing_threshold_ns: int = 100
     name: Optional[str] = None
     demo: Optional[DemoSpec] = None
+    example: Optional[str] = Field(None, description="name of an RTL example from GET /examples")
 
 
 class TriageRequest(BaseModel):
@@ -69,6 +89,7 @@ class BatchRequest(BaseModel):
     scenario_ids: List[str] = Field(default_factory=list)
     pairs: List[LogPair] = Field(default_factory=list)
     demo: Optional[DemoRegression] = None
+    rtl_regression: bool = Field(False, description="add the regression run from the simulated Verilog design")
     timing_threshold_ns: int = 100
     provider: Literal["openai", "anthropic", "claude", "rule-policy"] = "rule-policy"
     model: Optional[str] = None
@@ -106,9 +127,23 @@ def _session_payload(session) -> Dict[str, Any]:
     return out
 
 
+@router.get("/examples")
+def list_examples() -> Dict[str, Any]:
+    m = _rtl_manifest()
+    names = [n for n in m["traces"] if not n.startswith("regression/")]
+    return {
+        "simulator": m.get("simulator"),
+        "examples": [{"name": n, "model_bugs": m["traces"][n]["model_bugs"]} for n in names],
+        "regression_tests": sum(1 for n in m["traces"] if n.startswith("regression/")),
+    }
+
+
 @router.post("/scenarios")
 def create_scenario(req: ScenarioRequest) -> Dict[str, Any]:
-    if req.demo is not None:
+    if req.example is not None:
+        rtl, tlm = _rtl_pair(req.example)
+        name = req.name or f"RTL example: {req.example}"
+    elif req.demo is not None:
         try:
             mechs = [BugMechanism(m.upper()) for m in req.demo.mechanisms]
         except ValueError:
@@ -214,8 +249,16 @@ async def create_batch(req: BatchRequest) -> Dict[str, Any]:
 
         for t in build_run(req.demo.tests, req.demo.jitter_ns, req.demo.seed):
             ids.append(default_store.add(t["rtl"], t["tlm"], req.timing_threshold_ns, f"{t['name']} [{t['truth']}]").scenario_id)
+    if req.rtl_regression:
+        reg = sorted(n for n in _rtl_manifest()["traces"] if n.startswith("regression/"))
+        if not reg:
+            raise HTTPException(status_code=404, detail="No RTL regression traces found")
+        for n in reg:
+            rtl, tlm = _rtl_pair(n)
+            bugs = "+".join(sorted(_rtl_manifest()["traces"][n]["model_bugs"])) or "CLEAN"
+            ids.append(default_store.add(rtl, tlm, req.timing_threshold_ns, f"{n.split('/')[-1]} [{bugs}]").scenario_id)
     if not ids:
-        raise HTTPException(status_code=422, detail="Send scenario_ids, pairs, or a demo spec.")
+        raise HTTPException(status_code=422, detail="Send scenario_ids, pairs, a demo spec, or rtl_regression.")
 
     if req.provider == "rule-policy":
         factory = RulePolicyProvider

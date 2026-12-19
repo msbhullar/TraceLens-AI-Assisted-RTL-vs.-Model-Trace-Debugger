@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/venv
+rtl/sim_build
+backend/data
+.git
+.env
+.env.*
+!.env.example
