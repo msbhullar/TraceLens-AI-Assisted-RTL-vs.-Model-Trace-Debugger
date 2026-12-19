@@ -1,0 +1,139 @@
+{
+  "simulator": "icarus",
+  "examples": [
+    {
+      "case": "clean",
+      "truth": "CLEAN",
+      "findings": {},
+      "total_findings": 0,
+      "verdict": "CLEAN",
+      "correct": true,
+      "explained": 0
+    },
+    {
+      "case": "byte_swap",
+      "truth": "BYTE_SWAP",
+      "findings": {
+        "DATA_MISMATCH": 12
+      },
+      "total_findings": 12,
+      "verdict": "BYTE_SWAP",
+      "correct": true,
+      "explained": 12
+    },
+    {
+      "case": "stale_register",
+      "truth": "STALE_REGISTER",
+      "findings": {
+        "DATA_MISMATCH": 6
+      },
+      "total_findings": 6,
+      "verdict": "STALE_REGISTER",
+      "correct": true,
+      "explained": 6
+    },
+    {
+      "case": "state_skip",
+      "truth": "STATE_SKIP",
+      "findings": {
+        "STATE_MISMATCH": 12
+      },
+      "total_findings": 12,
+      "verdict": "STATE_SKIP",
+      "correct": true,
+      "explained": 12
+    },
+    {
+      "case": "dropped_response",
+      "truth": "DROPPED_RESPONSE",
+      "findings": {
+        "MISSING_TRANSACTION": 4
+      },
+      "total_findings": 4,
+      "verdict": "DROPPED_RESPONSE",
+      "correct": true,
+      "explained": 4
+    },
+    {
+      "case": "time_shift",
+      "truth": "CONSTANT_TIME_SHIFT",
+      "findings": {
+        "TIMING_MISMATCH": 55
+      },
+      "total_findings": 55,
+      "verdict": "CONSTANT_TIME_SHIFT",
+      "correct": true,
+      "explained": 55
+    },
+    {
+      "case": "state_skip_and_time_shift",
+      "truth": "CONSTANT_TIME_SHIFT+STATE_SKIP",
+      "findings": {
+        "STATE_MISMATCH": 12,
+        "TIMING_MISMATCH": 55
+      },
+      "total_findings": 67,
+      "verdict": "CONSTANT_TIME_SHIFT+STATE_SKIP",
+      "correct": true,
+      "explained": 67
+    }
+  ],
+  "batch": {
+    "tests": 24,
+    "agent_runs": 6,
+    "confirmed_in_code": 16,
+    "label_accuracy": 1.0,
+    "wrong_confirmed": 0.0,
+    "clusters": [
+      {
+        "label": "STATE_SKIP",
+        "size": 7,
+        "true_labels": [
+          "STATE_SKIP"
+        ]
+      },
+      {
+        "label": "BYTE_SWAP",
+        "size": 6,
+        "true_labels": [
+          "BYTE_SWAP"
+        ]
+      },
+      {
+        "label": "DROPPED_RESPONSE",
+        "size": 3,
+        "true_labels": [
+          "DROPPED_RESPONSE"
+        ]
+      },
+      {
+        "label": "CONSTANT_TIME_SHIFT",
+        "size": 3,
+        "true_labels": [
+          "CONSTANT_TIME_SHIFT"
+        ]
+      },
+      {
+        "label": "STALE_REGISTER",
+        "size": 2,
+        "true_labels": [
+          "STALE_REGISTER"
+        ]
+      },
+      {
+        "label": "CONSTANT_TIME_SHIFT+STATE_SKIP",
+        "size": 1,
+        "true_labels": [
+          "CONSTANT_TIME_SHIFT+STATE_SKIP"
+        ]
+      },
+      {
+        "label": "CLEAN",
+        "size": 2,
+        "true_labels": [
+          "CLEAN"
+        ]
+      }
+    ]
+  }
+}

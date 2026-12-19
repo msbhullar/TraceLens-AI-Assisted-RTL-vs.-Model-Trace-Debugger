@@ -32,6 +32,30 @@ jobs:
       - name: Batch benchmark smoke run
         run: python -m evals.batch_eval --tests 20 --jitter 0
 
+  rtl:
+    # Re-simulate the Verilog design with cocotb + Icarus, check the committed
+    # traces are reproduced exactly, then check TraceLens gets every case right.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            rtl/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: pip install -r backend/requirements.txt -r rtl/requirements.txt
+      - name: Simulate RTL and regenerate traces
+        working-directory: rtl
+        run: python run.py --sim icarus --regression 24
+      - name: Committed traces are reproducible
+        run: git diff --exit-code rtl/traces
+      - name: TraceLens on real RTL traces
+        working-directory: backend
+        run: python -m evals.rtl_eval --check
+
   frontend:
     runs-on: ubuntu-latest
     defaults:

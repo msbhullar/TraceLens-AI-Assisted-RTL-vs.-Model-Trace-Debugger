@@ -1,0 +1,188 @@
+{
+  "simulator": "icarus",
+  "frames": 12,
+  "traces": {
+    "clean": {
+      "seed": 1,
+      "model_bugs": []
+    },
+    "byte_swap": {
+      "seed": 2,
+      "model_bugs": [
+        "BYTE_SWAP"
+      ]
+    },
+    "stale_register": {
+      "seed": 3,
+      "model_bugs": [
+        "STALE_REGISTER"
+      ]
+    },
+    "state_skip": {
+      "seed": 4,
+      "model_bugs": [
+        "STATE_SKIP"
+      ]
+    },
+    "dropped_response": {
+      "seed": 5,
+      "model_bugs": [
+        "DROPPED_RESPONSE"
+      ]
+    },
+    "time_shift": {
+      "seed": 6,
+      "model_bugs": [
+        "CONSTANT_TIME_SHIFT"
+      ]
+    },
+    "state_skip_and_time_shift": {
+      "seed": 7,
+      "model_bugs": [
+        "STATE_SKIP",
+        "CONSTANT_TIME_SHIFT"
+      ]
+    },
+    "regression/test_000": {
+      "seed": 100,
+      "model_bugs": [
+        "STATE_SKIP"
+      ]
+    },
+    "regression/test_001": {
+      "seed": 101,
+      "model_bugs": [
+        "STATE_SKIP"
+      ]
+    },
+    "regression/test_002": {
+      "seed": 102,
+      "model_bugs": [
+        "STATE_SKIP"
+      ]
+    },
+    "regression/test_003": {
+      "seed": 103,
+      "model_bugs": [
+        "STATE_SKIP"
+      ]
+    },
+    "regression/test_004": {
+      "seed": 104,
+      "model_bugs": [
+        "STATE_SKIP"
+      ]
+    },
+    "regression/test_005": {
+      "seed": 105,
+      "model_bugs": [
+        "BYTE_SWAP"
+      ]
+    },
+    "regression/test_006": {
+      "seed": 106,
+      "model_bugs": [
+        "BYTE_SWAP"
+      ]
+    },
+    "regression/test_007": {
+      "seed": 107,
+      "model_bugs": [
+        "BYTE_SWAP"
+      ]
+    },
+    "regression/test_008": {
+      "seed": 108,
+      "model_bugs": [
+        "BYTE_SWAP"
+      ]
+    },
+    "regression/test_009": {
+      "seed": 109,
+      "model_bugs": [
+        "DROPPED_RESPONSE"
+      ]
+    },
+    "regression/test_010": {
+      "seed": 110,
+      "model_bugs": [
+        "DROPPED_RESPONSE"
+      ]
+    },
+    "regression/test_011": {
+      "seed": 111,
+      "model_bugs": [
+        "DROPPED_RESPONSE"
+      ]
+    },
+    "regression/test_012": {
+      "seed": 112,
+      "model_bugs": [
+        "CONSTANT_TIME_SHIFT"
+      ]
+    },
+    "regression/test_013": {
+      "seed": 113,
+      "model_bugs": [
+        "CONSTANT_TIME_SHIFT"
+      ]
+    },
+    "regression/test_014": {
+      "seed": 114,
+      "model_bugs": [
+        "CONSTANT_TIME_SHIFT"
+      ]
+    },
+    "regression/test_015": {
+      "seed": 115,
+      "model_bugs": [
+        "STALE_REGISTER"
+      ]
+    },
+    "regression/test_016": {
+      "seed": 116,
+      "model_bugs": [
+        "STALE_REGISTER"
+      ]
+    },
+    "regression/test_017": {
+      "seed": 117,
+      "model_bugs": [
+        "STATE_SKIP",
+        "CONSTANT_TIME_SHIFT"
+      ]
+    },
+    "regression/test_018": {
+      "seed": 118,
+      "model_bugs": []
+    },
+    "regression/test_019": {
+      "seed": 119,
+      "model_bugs": []
+    },
+    "regression/test_020": {
+      "seed": 120,
+      "model_bugs": [
+        "STATE_SKIP"
+      ]
+    },
+    "regression/test_021": {
+      "seed": 121,
+      "model_bugs": [
+        "STATE_SKIP"
+      ]
+    },
+    "regression/test_022": {
+      "seed": 122,
+      "model_bugs": [
+        "BYTE_SWAP"
+      ]
+    },
+    "regression/test_023": {
+      "seed": 123,
+      "model_bugs": [
+        "BYTE_SWAP"
+      ]
+    }
+  }
+}
