@@ -1,0 +1,57 @@
+# TraceLens: dashboard + API in two containers.
+#
+#   cp .env.example .env        # optional: add an OpenAI or Anthropic key
+#   docker compose up --build
+#   open http://localhost:3000
+#
+# The rule-policy provider and every example work without any key.
+# Add the MCP server (streamable HTTP on :8001) with:  docker compose --profile mcp up --build
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.11-slim}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TRACELENS_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - "8000:8000"          # API and OpenAPI docs at http://localhost:8000/docs
+    volumes:
+      - labels:/data         # accept/edit/reject verdicts (labels.jsonl)
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:20-alpine}
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mcp:
+    profiles: ["mcp"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.11-slim}
+    command: ["python", "-m", "mcp_server", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8001"]
+    healthcheck:
+      disable: true
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+
+volumes:
+  labels:

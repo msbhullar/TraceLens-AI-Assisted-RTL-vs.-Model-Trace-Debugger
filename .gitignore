@@ -10,3 +10,8 @@ data/
 # RTL simulation build output
 rtl/sim_build/
 results.xml
+
+# local secrets
+.env
+.env.*
+!.env.example
