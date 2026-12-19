@@ -191,3 +191,16 @@ def test_api_errors(client, monkeypatch):
     sid = client.post("/scenarios", json={"demo": {"mechanisms": [], "seed": 1}}).json()["scenario_id"]
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     assert client.post("/triage", json={"scenario_id": sid, "provider": "openai"}).status_code == 503
+
+
+def test_api_trace_and_findings(client):
+    sid = client.post("/scenarios", json={"demo": {"mechanisms": ["DROPPED_RESPONSE"], "seed": 2}}).json()["scenario_id"]
+    trace = client.get(f"/scenarios/{sid}/trace").json()
+    kinds = {r["kind"] for r in trace["rows"]}
+    assert {"pair", "rtl_only", "annotation"} <= kinds
+    assert all(r["tlm"] is None and r["mismatches"] == ["MISSING_TRANSACTION"] for r in trace["rows"] if r["kind"] == "rtl_only")
+    ts = [r["t_ns"] for r in trace["rows"]]
+    assert ts == sorted(ts)
+    findings = client.get(f"/scenarios/{sid}/findings").json()
+    assert findings["total"] == len(findings["findings"]) > 0
+    assert client.get("/scenarios/s_missing/trace").status_code == 404

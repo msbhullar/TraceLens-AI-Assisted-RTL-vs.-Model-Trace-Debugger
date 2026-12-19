@@ -4,6 +4,8 @@ An AI-assisted simulation trace debugger. TraceLens compares an RTL simulation l
 
 > **Core design principle:** the deterministic engine does the debugging. The LLM explains it.
 
+![TraceLens dashboard: verified triage report next to the side-by-side RTL/TLM trace](docs/images/dashboard.png)
+
 ---
 
 ## The problem
@@ -22,7 +24,7 @@ In hardware validation, engineers run the same test on the RTL and on a TLM refe
 - **REST API:** FastAPI `POST /analyze` and `GET /health`.
 - **Investigator agent:** an LLM agent (OpenAI or Claude) that investigates a divergence through the MCP tools, runs deterministic checks, and submits ranked root-cause hypotheses with cited log lines that are verified in code.
 - **MCP server:** the engine, queries and checks as 13 MCP tools, so Claude Desktop, Claude Code or any MCP client can debug traces directly.
-- **Dashboard:** Next.js page to paste two logs and view the findings, first divergence and summary.
+- **Dashboard:** load a scenario (upload log files, paste, or generate a demo bug), run the triage agent, see each hypothesis with its verifier result, accept/edit/reject it, download the Markdown report, and inspect RTL and TLM side by side with mismatches highlighted.
 - **Synthetic generators + evaluation harness:** RTL/TLM pairs with labelled injected symptoms, and scenarios driven by real bug *mechanisms* (time shift, byte swap, stale register, state skip, dropped response), scored against ground truth.
 - **Tool layer:** read-only queries and deterministic root-cause checks over an analyzed scenario, the building blocks for the MCP server and triage agents.
 
@@ -49,7 +51,7 @@ backend/
   app/
     main.py                     FastAPI app, CORS, /health
     api/routes.py               POST /analyze: runs the whole pipeline
-    api/triage_routes.py        /scenarios, /triage, /triage/{id}/verdict
+    api/triage_routes.py        /scenarios (+ /trace, /findings), /triage, /triage/{id}/verdict
     api/schemas.py              request/response models
     models/events.py            TraceEvent and enums
     parser/log_parser.py        log text -> TraceEvents
@@ -76,7 +78,9 @@ backend/
     results/                    latest measured results
   tests/                        pytest suite (runs offline)
 frontend/
-  app/page.tsx                  dashboard
+  app/page.tsx                  dashboard: load -> triage -> verdict, trace view
+  app/ui/                       ScenarioInput, SummaryBar, TriagePanel, TraceView
+  app/lib/api.ts                typed client for the backend
 docs/
   log_format.md                 log format and mismatch categories
 ```
@@ -134,8 +138,11 @@ Without a key, `/analyze` still returns all findings and reports the explanation
 cd frontend
 npm install
 npm run dev
-# open http://localhost:3000 (expects the backend on http://127.0.0.1:8000)
+# open http://localhost:3000 (expects the backend on http://127.0.0.1:8000;
+# set NEXT_PUBLIC_API_URL at build time to point elsewhere)
 ```
+
+Start with **Demo bug**, pick one or two mechanisms, click **Analyze**, then **Run triage agent**. The rule policy needs no API key; OpenAI and Claude need the backend to have `OPENAI_API_KEY` or Anthropic credentials. Clicking any transaction, evidence chip or the root transaction scrolls the trace to it.
 
 ### API example
 
@@ -237,6 +244,8 @@ curl -s localhost:8000/triage/t_.../verdict -H 'content-type: application/json' 
 |---|---|
 | `POST /scenarios` | analyze `rtl_log` + `tlm_log`, or build a `demo`; returns the summary and `scenario_id` |
 | `GET /scenarios/{id}` | summary of a stored scenario |
+| `GET /scenarios/{id}/trace` | RTL and TLM events paired row by row, with mismatch types (for the side-by-side view) |
+| `GET /scenarios/{id}/findings` | all findings in time order |
 | `POST /triage` | Investigator, Verifier and retry; returns the session and its Markdown report |
 | `GET /triage/{id}` | the session and report |
 | `POST /triage/{id}/verdict` | `accept`, `edit` (with `mechanism` and/or `root_txn_id`) or `reject` |
@@ -370,7 +379,7 @@ The suite runs fully offline; the LLM call is mocked.
 3. **MCP server** (done): the engine, queries and checks as MCP tools for Claude Desktop/Code and other MCP clients.
 4. **Investigator agent** (done): OpenAI/Claude agent over the MCP tools with structured, citation-checked hypotheses and a benchmark.
 5. **Verifier, report and human review** (done): every hypothesis checked in code, retry with feedback, Markdown report, accept/edit/reject saved as labels.
-6. Dashboard upgrade: side-by-side trace view and triage panel.
+6. **Dashboard upgrade** (done): upload/paste/demo input, triage panel with verifier badges and verdicts, side-by-side trace view.
 7. Batch mode: cluster failures across a regression run by root cause.
 8. Trace from real open-source RTL (Verilator + cocotb) against a Python reference model.
 9. Docker Compose, hosted demo and walkthrough.

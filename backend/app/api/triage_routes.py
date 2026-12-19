@@ -4,6 +4,8 @@ read the report, and record the engineer's verdict.
 
     POST /scenarios                 analyze a log pair (or make a demo) and keep it
     GET  /scenarios/{id}            summary of a stored scenario
+    GET  /scenarios/{id}/trace      RTL and TLM side by side, row per event
+    GET  /scenarios/{id}/findings   time-ordered findings
     POST /triage                    Investigator -> Verifier -> pending_review
     GET  /triage/{id}               the session, with a Markdown report
     POST /triage/{id}/verdict       accept | edit | reject (saved as a label)
@@ -17,7 +19,7 @@ from pydantic import BaseModel, Field
 from app.parser.log_parser import LogParseError
 from app.parser.mechanism_generator import BugMechanism, generate_mechanism_pair
 from app.store import ScenarioNotFound, default_store
-from app.tools.queries import get_summary
+from app.tools.queries import finding_to_dict, get_aligned_trace, get_summary
 
 router = APIRouter()
 
@@ -104,6 +106,18 @@ def create_scenario(req: ScenarioRequest) -> Dict[str, Any]:
 @router.get("/scenarios/{scenario_id}")
 def read_scenario(scenario_id: str) -> Dict[str, Any]:
     return get_summary(_scenario(scenario_id))
+
+
+@router.get("/scenarios/{scenario_id}/trace")
+def read_trace(scenario_id: str, limit: int = 2000) -> Dict[str, Any]:
+    return get_aligned_trace(_scenario(scenario_id), limit=limit)
+
+
+@router.get("/scenarios/{scenario_id}/findings")
+def read_findings(scenario_id: str, limit: int = 500) -> Dict[str, Any]:
+    sc = _scenario(scenario_id)
+    rows = [finding_to_dict(sc, tf.finding) for tf in sc.result.localization.timeline]
+    return {"total": len(rows), "returned": min(len(rows), limit), "findings": rows[:limit]}
 
 
 @router.post("/triage")

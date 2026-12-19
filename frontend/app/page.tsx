@@ -1,167 +1,97 @@
 "use client";
 
 import { useState } from "react";
-
-interface Finding {
-  mismatch_type: string;
-  txn_ids: string[];
-  description: string;
-  timestamp_ns: number | null;
-}
-
-interface AnalyzeResponse {
-  total_findings: number;
-  first_divergence: Finding | null;
-  timeline: Finding[];
-  explanation: string | null;
-}
-
-const API_URL = "http://127.0.0.1:8000";
+import { api, type ScenarioInput as Input, type ScenarioSummary, type TraceRow, type TriageSession } from "./lib/api";
+import ScenarioInput from "./ui/ScenarioInput";
+import SummaryBar from "./ui/SummaryBar";
+import TraceView from "./ui/TraceView";
+import TriagePanel from "./ui/TriagePanel";
 
 export default function Home() {
-  const [rtlLog, setRtlLog] = useState("");
-  const [tlmLog, setTlmLog] = useState("");
-  const [includeExplanation, setIncludeExplanation] = useState(true);
-  const [result, setResult] = useState<AnalyzeResponse | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [summary, setSummary] = useState<ScenarioSummary | null>(null);
+  const [rows, setRows] = useState<TraceRow[]>([]);
+  const [session, setSession] = useState<TriageSession | null>(null);
+  const [focusTxn, setFocusTxn] = useState<string | null>(null);
+  const [busy, setBusy] = useState<"load" | "triage" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleAnalyze() {
-    setLoading(true);
+  async function run<T>(kind: "load" | "triage", fn: () => Promise<T>): Promise<T | undefined> {
+    setBusy(kind);
     setError(null);
-    setResult(null);
-
     try {
-      const response = await fetch(`${API_URL}/analyze`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          rtl_log: rtlLog,
-          tlm_log: tlmLog,
-          timing_threshold_ns: 100,
-          include_explanation: includeExplanation,
-        }),
-      });
-
-      if (!response.ok) {
-        const errBody = await response.json().catch(() => null);
-        throw new Error(errBody?.detail || `Request failed with status ${response.status}`);
-      }
-
-      const data: AnalyzeResponse = await response.json();
-      setResult(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      return await fn();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong");
     } finally {
-      setLoading(false);
+      setBusy(null);
     }
   }
 
+  async function load(input: Input) {
+    await run("load", async () => {
+      const s = await api.createScenario(input);
+      const t = await api.trace(s.scenario_id);
+      setSummary(s);
+      setRows(t.rows);
+      setSession(null);
+      setFocusTxn(s.first_divergence?.txn_ids[0] ?? null);
+    });
+  }
+
+  function jump(txnId: string) {
+    setFocusTxn(txnId);
+    requestAnimationFrame(() =>
+      document.getElementById(`txn-${txnId}`)?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    );
+  }
+
+  async function triage(provider: string, model: string) {
+    if (!summary) return;
+    const s = await run("triage", () =>
+      api.triage({ scenario_id: summary.scenario_id, provider, model: model || undefined }),
+    );
+    if (s) {
+      setSession(s);
+      const root = s.report?.hypotheses[0]?.root_txn_id;
+      if (root) jump(root);
+    }
+  }
+
+  async function verdict(v: Parameters<typeof api.verdict>[1]) {
+    if (!session) return;
+    const s = await run("triage", () => api.verdict(session.triage_id, v));
+    if (s) setSession(s);
+  }
+
   return (
-    <main className="min-h-screen bg-gray-950 text-gray-100 p-8">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold mb-2">TraceLens</h1>
-        <p className="text-gray-400 mb-8">AI-assisted RTL vs. TLM simulation trace debugger</p>
+    <main className="min-h-screen bg-gray-950 text-gray-100 px-4 py-6 sm:px-8">
+      <div className="max-w-[1500px] mx-auto space-y-5">
+        <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h1 className="text-2xl font-bold">TraceLens</h1>
+          <p className="text-gray-400 text-sm">
+            RTL vs. TLM trace debugger: deterministic analysis, an investigating agent, a code verifier, and you.
+          </p>
+        </header>
 
-        <div className="grid grid-cols-2 gap-4 mb-4">
-          <div>
-            <label className="block text-sm font-medium mb-2">RTL Log</label>
-            <textarea
-              className="w-full h-64 bg-gray-900 border border-gray-700 rounded p-3 font-mono text-sm"
-              placeholder="Paste RTL log text here..."
-              value={rtlLog}
-              onChange={(e) => setRtlLog(e.target.value)}
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-2">TLM Log</label>
-            <textarea
-              className="w-full h-64 bg-gray-900 border border-gray-700 rounded p-3 font-mono text-sm"
-              placeholder="Paste TLM log text here..."
-              value={tlmLog}
-              onChange={(e) => setTlmLog(e.target.value)}
-            />
-          </div>
-        </div>
+        <ScenarioInput busy={busy === "load"} onSubmit={load} />
 
-        <div className="flex items-center gap-4 mb-6">
-          <button
-            onClick={handleAnalyze}
-            disabled={loading || !rtlLog || !tlmLog}
-            className="bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:text-gray-500 text-white font-medium px-6 py-2 rounded"
-          >
-            {loading ? "Analyzing..." : "Analyze"}
-          </button>
+        {error && <div className="bg-red-950 border border-red-800 text-red-300 rounded-lg p-3 text-sm">{error}</div>}
 
-          <label className="flex items-center gap-2 text-sm text-gray-400">
-            <input
-              type="checkbox"
-              checked={includeExplanation}
-              onChange={(e) => setIncludeExplanation(e.target.checked)}
-            />
-            Include LLM explanation
-          </label>
-        </div>
-
-        {error && (
-          <div className="bg-red-950 border border-red-800 text-red-300 rounded p-4 mb-6">
-            {error}
-          </div>
-        )}
-
-        {result && (
-          <div className="space-y-6">
-            <div className="bg-gray-900 border border-gray-700 rounded p-4">
-              <div className="text-sm text-gray-400">Total Findings</div>
-              <div className="text-2xl font-bold">{result.total_findings}</div>
+        {summary && (
+          <>
+            <SummaryBar summary={summary} onJump={jump} />
+            <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start">
+              <TriagePanel
+                key={summary.scenario_id}
+                session={session}
+                busy={busy === "triage"}
+                onRun={triage}
+                onVerdict={verdict}
+                onJump={jump}
+              />
+              <TraceView rows={rows} focusTxn={focusTxn} onFocus={jump} />
             </div>
-
-            {result.first_divergence && (
-              <div className="bg-amber-950 border border-amber-700 rounded p-4">
-                <div className="text-sm text-amber-400 font-medium mb-1">
-                  First Divergence
-                </div>
-                <div className="font-mono text-sm">
-                  <span className="text-amber-300">{result.first_divergence.mismatch_type}</span>
-                  {" "}@ t={result.first_divergence.timestamp_ns}ns
-                </div>
-                <div className="text-gray-300 mt-1">{result.first_divergence.description}</div>
-              </div>
-            )}
-
-            {result.explanation && (
-              <div className="bg-gray-900 border border-gray-700 rounded p-4">
-                <div className="text-sm text-gray-400 font-medium mb-2">Debug Summary</div>
-                <p className="text-gray-200 leading-relaxed">{result.explanation}</p>
-              </div>
-            )}
-
-            {result.timeline.length > 0 && (
-              <div className="bg-gray-900 border border-gray-700 rounded p-4">
-                <div className="text-sm text-gray-400 font-medium mb-3">
-                  Full Timeline ({result.timeline.length})
-                </div>
-                <div className="space-y-2">
-                  {result.timeline.map((finding, i) => (
-                    <div
-                      key={i}
-                      className="border-l-2 border-gray-700 pl-3 py-1 font-mono text-sm"
-                    >
-                      <span className="text-gray-500">t={finding.timestamp_ns}ns</span>{" "}
-                      <span className="text-blue-400">{finding.mismatch_type}</span>{" "}
-                      <span className="text-gray-300">{finding.description}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {result.total_findings === 0 && (
-              <div className="bg-green-950 border border-green-800 text-green-300 rounded p-4">
-                No mismatches found — RTL and TLM traces match.
-              </div>
-            )}
-          </div>
+          </>
         )}
       </div>
     </main>
