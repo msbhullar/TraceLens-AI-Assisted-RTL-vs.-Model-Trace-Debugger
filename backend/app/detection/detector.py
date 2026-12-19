@@ -68,28 +68,38 @@ def _detect_pair_mismatches(pair: AlignedPair, timing_threshold_ns: int) -> List
     return findings
 
 
-def _detect_ordering_mismatches(result: AlignmentResult) -> List[Finding]:
+def _detect_ordering_mismatches(
+    result: AlignmentResult, timing_threshold_ns: int = DEFAULT_TIMING_THRESHOLD_NS
+) -> List[Finding]:
     """
     Compare relative order across aligned pairs. If TLM's transaction order
     doesn't match RTL's, flag the out-of-place pair.
+
+    Not reported: a swap where the TLM timestamps themselves are reversed by
+    no more than `timing_threshold_ns`. A loosely timed model's latency
+    estimate can reorder close events, and that is the same tolerance the
+    timing check already allows. A swap whose timestamps still follow RTL
+    order (the log itself is out of order) is always reported.
     """
     findings: List[Finding] = []
     sorted_pairs = sorted(result.aligned, key=lambda p: p.rtl_index)
 
-    prev_tlm_index = -1
+    prev = None  # the pair with the highest TLM index seen so far
     prev_txn_id = None
     for pair in sorted_pairs:
-        if pair.tlm_index < prev_tlm_index:
-            findings.append(
-                Finding(
-                    MismatchType.ORDERING_MISMATCH,
-                    [prev_txn_id, pair.rtl_event.txn_id],
-                    f"{pair.rtl_event.txn_id} appears out of order in TLM relative to "
-                    f"{prev_txn_id} (RTL order says {prev_txn_id} should come first)",
+        if prev is not None and pair.tlm_index < prev.tlm_index:
+            gap = prev.tlm_event.timestamp_ns - pair.tlm_event.timestamp_ns
+            if not (0 <= gap <= timing_threshold_ns):
+                findings.append(
+                    Finding(
+                        MismatchType.ORDERING_MISMATCH,
+                        [prev_txn_id, pair.rtl_event.txn_id],
+                        f"{pair.rtl_event.txn_id} appears out of order in TLM relative to "
+                        f"{prev_txn_id} (RTL order says {prev_txn_id} should come first)",
+                    )
                 )
-            )
         else:
-            prev_tlm_index = pair.tlm_index
+            prev = pair
         prev_txn_id = pair.rtl_event.txn_id
 
     return findings
@@ -125,6 +135,6 @@ def detect_mismatches(
     for pair in result.aligned:
         findings.extend(_detect_pair_mismatches(pair, timing_threshold_ns))
 
-    findings.extend(_detect_ordering_mismatches(result))
+    findings.extend(_detect_ordering_mismatches(result, timing_threshold_ns))
 
     return findings

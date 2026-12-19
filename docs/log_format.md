@@ -62,4 +62,4 @@ Protocol `state` is one of `IDLE`, `FILTER_ACTIVE`, `FILTER_DONE`, `ERROR`.
 | `TIMING_MISMATCH` | Timestamps differ by more than the threshold (default 100 ns, set per request with `timing_threshold_ns`) |
 | `MISSING_TRANSACTION` | Event in RTL with no TLM counterpart |
 | `EXTRA_TRANSACTION` | Event in TLM with no RTL counterpart |
-| `ORDERING_MISMATCH` | Aligned events appear in a different relative order in TLM than in RTL |
+| `ORDERING_MISMATCH` | Aligned events appear in a different relative order in TLM than in RTL. A swap is not reported when the TLM timestamps themselves are reversed by no more than the timing threshold (normal for a loosely timed model) |

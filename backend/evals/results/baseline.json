@@ -82,7 +82,7 @@
       "tlm_jitter_ns": 0,
       "parse_failures": 0,
       "total_scenarios": 400,
-      "elapsed_s": 0.166
+      "elapsed_s": 0.177
     },
     "misses": []
   },
@@ -90,9 +90,9 @@
     "overall": {
       "buggy_scenarios": 350,
       "clean_scenarios": 50,
-      "detection_rate": 1.0,
-      "type_accuracy": 1.0,
-      "localization_accuracy": 1.0,
+      "detection_rate": 0.9342857142857143,
+      "type_accuracy": 0.9342857142857143,
+      "localization_accuracy": 0.9342857142857143,
       "false_positive_rate": 0.0
     },
     "per_type": [
@@ -131,10 +131,10 @@
       {
         "label": "ORDERING_MISMATCH",
         "scenarios": 50,
-        "detection_rate": 1.0,
-        "type_accuracy": 1.0,
-        "localization_accuracy": 1.0,
-        "mean_findings": 1.0
+        "detection_rate": 0.54,
+        "type_accuracy": 0.54,
+        "localization_accuracy": 0.54,
+        "mean_findings": 0.54
       },
       {
         "label": "STATE_MISMATCH",
@@ -169,9 +169,217 @@
       "tlm_jitter_ns": 50,
       "parse_failures": 0,
       "total_scenarios": 400,
-      "elapsed_s": 0.172
+      "elapsed_s": 0.176
     },
-    "misses": []
+    "misses": [
+      {
+        "scenario_id": "ordering_mismatch_1001",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1004",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1005",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1006",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1008",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1010",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1013",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1014",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1019",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1020",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1021",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1023",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1024",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1026",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1027",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1034",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1036",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1039",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1042",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1043",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1046",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1047",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      },
+      {
+        "scenario_id": "ordering_mismatch_1048",
+        "label": "ORDERING_MISMATCH",
+        "total_findings": 0,
+        "detected": false,
+        "type_correct": false,
+        "localized": false,
+        "first_divergence_type": null
+      }
+    ]
   },
   {
     "overall": {
@@ -221,7 +429,7 @@
         "detection_rate": 1.0,
         "type_accuracy": 0.0,
         "localization_accuracy": 0.0,
-        "mean_findings": 13.76
+        "mean_findings": 13.34
       },
       {
         "label": "STATE_MISMATCH",
@@ -256,7 +464,7 @@
       "tlm_jitter_ns": 150,
       "parse_failures": 0,
       "total_scenarios": 400,
-      "elapsed_s": 0.165
+      "elapsed_s": 0.181
     },
     "misses": [
       {
@@ -2962,7 +3170,7 @@
       {
         "scenario_id": "ordering_mismatch_1000",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 14,
+        "total_findings": 13,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -2980,7 +3188,7 @@
       {
         "scenario_id": "ordering_mismatch_1002",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 19,
+        "total_findings": 18,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -2989,7 +3197,7 @@
       {
         "scenario_id": "ordering_mismatch_1003",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 17,
+        "total_findings": 16,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3034,7 +3242,7 @@
       {
         "scenario_id": "ordering_mismatch_1008",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 12,
+        "total_findings": 11,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3061,7 +3269,7 @@
       {
         "scenario_id": "ordering_mismatch_1011",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 17,
+        "total_findings": 16,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3070,7 +3278,7 @@
       {
         "scenario_id": "ordering_mismatch_1012",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 14,
+        "total_findings": 13,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3088,7 +3296,7 @@
       {
         "scenario_id": "ordering_mismatch_1014",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 20,
+        "total_findings": 19,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3133,7 +3341,7 @@
       {
         "scenario_id": "ordering_mismatch_1019",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 15,
+        "total_findings": 14,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3142,7 +3350,7 @@
       {
         "scenario_id": "ordering_mismatch_1020",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 15,
+        "total_findings": 14,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3160,7 +3368,7 @@
       {
         "scenario_id": "ordering_mismatch_1022",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 16,
+        "total_findings": 15,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3169,7 +3377,7 @@
       {
         "scenario_id": "ordering_mismatch_1023",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 20,
+        "total_findings": 19,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3187,7 +3395,7 @@
       {
         "scenario_id": "ordering_mismatch_1025",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 8,
+        "total_findings": 7,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3232,7 +3440,7 @@
       {
         "scenario_id": "ordering_mismatch_1030",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 12,
+        "total_findings": 11,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3277,7 +3485,7 @@
       {
         "scenario_id": "ordering_mismatch_1035",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 10,
+        "total_findings": 9,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3295,7 +3503,7 @@
       {
         "scenario_id": "ordering_mismatch_1037",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 12,
+        "total_findings": 11,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3313,7 +3521,7 @@
       {
         "scenario_id": "ordering_mismatch_1039",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 7,
+        "total_findings": 6,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3322,7 +3530,7 @@
       {
         "scenario_id": "ordering_mismatch_1040",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 14,
+        "total_findings": 13,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3340,7 +3548,7 @@
       {
         "scenario_id": "ordering_mismatch_1042",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 13,
+        "total_findings": 12,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3358,7 +3566,7 @@
       {
         "scenario_id": "ordering_mismatch_1044",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 15,
+        "total_findings": 14,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3367,7 +3575,7 @@
       {
         "scenario_id": "ordering_mismatch_1045",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 12,
+        "total_findings": 11,
         "detected": true,
         "type_correct": false,
         "localized": false,
@@ -3376,7 +3584,7 @@
       {
         "scenario_id": "ordering_mismatch_1046",
         "label": "ORDERING_MISMATCH",
-        "total_findings": 16,
+        "total_findings": 15,
         "detected": true,
         "type_correct": false,
         "localized": false,

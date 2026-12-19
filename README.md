@@ -75,9 +75,14 @@ backend/
     llm.py                      OpenAI / Anthropic providers behind one interface
     schemas.py                  TriageReport / Hypothesis / Evidence
     policy.py                   rule-based stand-in used by CI (not an LLM)
-  evals/                        benchmarks: run_eval.py, mechanism_eval.py, agent_eval.py, batch_eval.py
+  evals/                        benchmarks: run_eval, mechanism_eval, agent_eval, batch_eval, rtl_eval
     results/                    latest measured results
   tests/                        pytest suite (runs offline)
+rtl/
+  pkt_filter.v                  Verilog packet-filter peripheral
+  tb/                           cocotb testbench, reference model, stimulus
+  run.py                        simulate and write trace pairs + manifest
+  traces/                       committed RTL/TLM trace pairs
 frontend/
   app/page.tsx                  dashboard: load -> triage -> verdict, trace view
   app/ui/                       ScenarioInput, SummaryBar, TriagePanel, TraceView, BatchPanel
@@ -325,6 +330,37 @@ python -m evals.batch_eval --provider openai  # LLM agent (paid API calls)
 
 The Supervisor groups exactly as well as triaging every test, with 6-8x fewer agent runs, which is what keeps an LLM-backed batch affordable. Under jitter, the unconfirmed 5% are the clean tests: timing noise alone matches no check, so they go to a human instead of being labelled.
 
+## Real RTL traces (Verilog + cocotb)
+
+Everything above runs on synthetic logs. `rtl/` closes that gap with a real design and a real simulator:
+
+- `rtl/pkt_filter.v` is a small packet-filter peripheral in Verilog: a register file on a simple bus, and an FSM that goes IDLE → FILTER_ACTIVE → FILTER_DONE with a config-dependent latency and an error response on bad CRC.
+- `rtl/tb/test_pkt_filter.py` is a cocotb testbench. It drives the stimulus and records what the RTL actually did as the **RTL log**.
+- `rtl/tb/ref_model.py` is a loosely timed Python reference model fed the same stimulus, which writes the **TLM log**. Its latency estimate differs from the RTL by a few tens of nanoseconds, as real TLM models do. Five realistic model bugs can be switched on: an endianness bug on a register read, a one-deep write buffer (stale read), a skipped FSM state, a dropped error response, and an extra fixed delay.
+
+```bash
+sudo apt-get install iverilog          # or Verilator >= 5.036
+pip install -r rtl/requirements.txt    # cocotb 2.x
+cd rtl && python run.py --regression 24    # writes traces/ and traces/manifest.json (ground truth)
+cd ../backend && python -m evals.rtl_eval   # TraceLens on those traces
+```
+
+The traces are committed in [`rtl/traces/`](rtl/traces), so you can upload them in the dashboard or run `rtl_eval` without a simulator. CI re-simulates the design, checks that the committed traces are reproduced byte for byte, and checks the results ([report](backend/evals/results/rtl_references.md)):
+
+| Case | Model bug | Findings | Verified conclusion |
+|---|---|---|---|
+| clean | none | none | CLEAN |
+| byte_swap | BYTE_SWAP | DATA_MISMATCH x12 | BYTE_SWAP (12/12 explained) |
+| stale_register | STALE_REGISTER | DATA_MISMATCH x6 | STALE_REGISTER (6/6) |
+| state_skip | STATE_SKIP | STATE_MISMATCH x12 | STATE_SKIP (12/12) |
+| dropped_response | DROPPED_RESPONSE | MISSING_TRANSACTION x4 | DROPPED_RESPONSE (4/4) |
+| time_shift | CONSTANT_TIME_SHIFT | TIMING_MISMATCH x55 | CONSTANT_TIME_SHIFT (55/55) |
+| state_skip_and_time_shift | both | STATE x12, TIMING x55 | CONSTANT_TIME_SHIFT+STATE_SKIP (67/67) |
+
+On a 24-test regression run, batch mode found all 7 groups (6 bugs plus clean) with 100% label accuracy and 0 wrong confirmations, using 6 agent runs.
+
+**What the real traces taught us:** the first run flagged ORDERING_MISMATCH on the *clean* pair. The model's fixed latency estimate put some result frames a few nanoseconds after the next status poll. The synthetic data never showed this. The detector now tolerates reorders within the timing threshold, and the clean pair reports no findings.
+
 ---
 
 ## Synthetic logs
@@ -355,12 +391,14 @@ This builds 400 labelled scenarios per profile (50 seeds × 7 mismatch types + 5
 
 | Metric | Exact TLM timestamps | TLM jitter 0–50 ns | TLM jitter 0–150 ns |
 |---|---|---|---|
-| Detection rate | 100.0% | 100.0% | 100.0% |
-| First-divergence type accuracy | 100.0% | 100.0% | 14.3% |
-| First-divergence localization accuracy | 100.0% | 100.0% | 0.0% |
+| Detection rate | 100.0% | 93.4% | 100.0% |
+| First-divergence type accuracy | 100.0% | 93.4% | 14.3% |
+| First-divergence localization accuracy | 100.0% | 93.4% | 0.0% |
 | False-positive rate on clean runs | 0.0% | 0.0% | 100.0% |
 
 **How to read this:** on clean synthetic data, where the TLM log is an exact copy of RTL plus one bug, the engine is perfect. Real TLM models are only loosely timed, so the jitter profiles add random delay to every TLM timestamp. Once that delay can exceed the fixed 100 ns timing threshold, timing noise floods the report and buries the real bug. That's the main weakness the roadmap below targets.
+
+The 93.4% in the 0–50 ns column comes from one deliberate trade-off. Swaps between TLM events whose timestamps are reversed by less than the timing threshold aren't reported as ordering mismatches, because real traces showed that a loosely timed model reorders close events all the time (see [Real RTL traces](#real-rtl-traces-verilog--cocotb)). Jitter makes about half of the synthetic one-step swaps look exactly like that. A swap where the log order disagrees with the timestamps is always reported.
 
 ### Root-cause mechanism benchmark
 
@@ -429,7 +467,7 @@ The suite runs fully offline; the LLM call is mocked.
 5. **Verifier, report and human review** (done): every hypothesis checked in code, retry with feedback, Markdown report, accept/edit/reject saved as labels.
 6. **Dashboard upgrade** (done): upload/paste/demo input, triage panel with verifier badges and verdicts, side-by-side trace view.
 7. **Batch mode** (done): Supervisor clusters a regression run by verified root cause with one agent run per bug, plus a benchmark and dashboard view.
-8. Trace from real open-source RTL (Verilator + cocotb) against a Python reference model.
+8. **Real RTL traces** (done): Verilog design simulated with cocotb against a Python reference model with switchable bugs; committed, reproducible traces; CI re-simulates and checks TraceLens's answers.
 9. Docker Compose, hosted demo and walkthrough.
 
 ---

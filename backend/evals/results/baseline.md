@@ -4,9 +4,9 @@
 
 | Metric | Exact TLM timestamps | TLM jitter 0-50 ns | TLM jitter 0-150 ns |
 |---|---|---|---|
-| Detection rate (bug present, any finding reported) | 100.0% | 100.0% | 100.0% |
-| First-divergence type accuracy | 100.0% | 100.0% | 14.3% |
-| First-divergence localization accuracy (correct txn) | 100.0% | 100.0% | 0.0% |
+| Detection rate (bug present, any finding reported) | 100.0% | 93.4% | 100.0% |
+| First-divergence type accuracy | 100.0% | 93.4% | 14.3% |
+| First-divergence localization accuracy (correct txn) | 100.0% | 93.4% | 0.0% |
 | False-positive rate (clean runs with any finding) | 0.0% | 0.0% | 100.0% |
 | Parse failures | 0 | 0 | 0 |
 
@@ -31,7 +31,7 @@
 | DATA_MISMATCH | 50 | 100.0% | 100.0% | 100.0% | 1.00 |
 | EXTRA_TRANSACTION | 50 | 100.0% | 100.0% | 100.0% | 1.00 |
 | MISSING_TRANSACTION | 50 | 100.0% | 100.0% | 100.0% | 1.00 |
-| ORDERING_MISMATCH | 50 | 100.0% | 100.0% | 100.0% | 1.00 |
+| ORDERING_MISMATCH | 50 | 54.0% | 54.0% | 54.0% | 0.54 |
 | STATE_MISMATCH | 50 | 100.0% | 100.0% | 100.0% | 1.00 |
 | TIMING_MISMATCH | 50 | 100.0% | 100.0% | 100.0% | 1.00 |
 | CLEAN | 50 | 0.0% | n/a | n/a | 0.00 |
@@ -44,7 +44,7 @@
 | DATA_MISMATCH | 50 | 100.0% | 0.0% | 0.0% | 13.76 |
 | EXTRA_TRANSACTION | 50 | 100.0% | 0.0% | 0.0% | 13.78 |
 | MISSING_TRANSACTION | 50 | 100.0% | 0.0% | 0.0% | 13.36 |
-| ORDERING_MISMATCH | 50 | 100.0% | 0.0% | 0.0% | 13.76 |
+| ORDERING_MISMATCH | 50 | 100.0% | 0.0% | 0.0% | 13.34 |
 | STATE_MISMATCH | 50 | 100.0% | 0.0% | 0.0% | 13.76 |
 | TIMING_MISMATCH | 50 | 100.0% | 100.0% | 0.0% | 13.42 |
 | CLEAN | 50 | 100.0% | n/a | n/a | 12.76 |
