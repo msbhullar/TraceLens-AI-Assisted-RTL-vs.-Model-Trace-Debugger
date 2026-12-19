@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import router
+from app.api.triage_routes import router as triage_router
 
 app = FastAPI(
     title="TraceLens",
@@ -27,6 +28,7 @@ app.add_middleware(
 )
 
 app.include_router(router)
+app.include_router(triage_router)
 
 
 @app.get("/health")

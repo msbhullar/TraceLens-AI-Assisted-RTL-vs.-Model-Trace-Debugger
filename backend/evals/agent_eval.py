@@ -18,6 +18,12 @@ Metrics
   citation validity share of cited (log, line, txn) triples that exist
   report rate       runs that ended with a valid submit_report
 
+Verifier ablation ("+verifier" columns): the same method with the Verifier
+behind it (and, for agents, one retry with the verifier's feedback).
+  top-1 verified    rank-1 is correct and passed its deterministic check
+  wrong but verified rank-1 names a mechanism that is not there, yet passed a check
+  sent to human     rank-1 failed or has no check, so it is shown as unconfirmed
+
 Usage (from backend/):
     python -m evals.agent_eval                                   # references only, no API key
     python -m evals.agent_eval --provider openai --model gpt-4o-mini
@@ -37,6 +43,8 @@ import anyio
 from agents.investigator import investigate
 from agents.llm import make_provider
 from agents.policy import RulePolicyProvider
+from agents.triage import run_triage
+from agents.verifier import verify_report
 from app.parser.mechanism_generator import BugMechanism, generate_mechanism_pair
 from app.store import ScenarioStore
 from mcp_server import build_server
@@ -95,19 +103,36 @@ def score(case: Dict[str, Any], report: Optional[Dict[str, Any]]) -> Dict[str, A
     top = hyps[0] if hyps else None
     mechs = [h.get("mechanism") for h in hyps]
     s: Dict[str, Any] = {"group": case["group"], "reported": report is not None}
+    verified = None
+    if top and "verification" in top:
+        verified = top["verification"].get("verified") is True
+        s["sent_to_human"] = not verified
     if not truth:  # clean
         s["false_alarm"] = bool(top and top.get("mechanism") != "OTHER" and top.get("confidence", 0) >= 0.5)
+        if verified is not None:
+            s["false_alarm"] = s["false_alarm"] and verified
         return s
     k = len(truth)
     s["top1"] = bool(hyps) and truth <= set(mechs[:k]) if k > 1 else bool(top and top.get("mechanism") in truth)
     s["top3"] = truth <= set(mechs[:3])
     s["root"] = bool(top and top.get("root_txn_id") == roots[0])
     s["confidently_wrong"] = bool(top and not s["top1"] and top.get("confidence", 0) >= 0.7)
+    if verified is not None:
+        s["top1_verified"] = s["top1"] and verified
+        s["wrong_verified"] = bool(top.get("mechanism") not in truth) and verified
+        # an unverified rank-1 is shown as unconfirmed, so it is not "confident"
+        s["confidently_wrong"] = s["wrong_verified"]
     return s
 
 
 async def run_profile(
-    method: str, provider_name: Optional[str], model: Optional[str], cases, concurrency: int, max_tool_calls: int
+    method: str,
+    provider_name: Optional[str],
+    model: Optional[str],
+    cases,
+    concurrency: int,
+    max_tool_calls: int,
+    verify: bool = False,
 ) -> Dict[str, Any]:
     store = ScenarioStore(max_items=100_000)
     server = build_server(store)
@@ -117,19 +142,33 @@ async def run_profile(
     async def one(case):
         sid = store.add(case["rtl"], case["tlm"]).scenario_id
         if method == "fd-rule":
-            rows.append({**score(case, fd_rule_report(store, sid)), "citations": None})
+            report = fd_rule_report(store, sid)
+            if verify:
+                report = {"hypotheses": verify_report(store.get(sid), report)["hypotheses"]}
+            rows.append({**score(case, report), "citations": None})
             return
         provider = RulePolicyProvider() if method == "rule-policy" else make_provider(provider_name, model)
         async with limiter:
-            res = await investigate(sid, provider, store=store, server=server, max_tool_calls=max_tool_calls)
-        row = score(case, res.report)
+            if verify:
+                sess = await run_triage(sid, provider, store=store, server=server, max_tool_calls=max_tool_calls)
+                report, citations, calls = sess.report, sess.citations, sess.tool_calls
+                tokens, seconds, stopped = sess.input_tokens + sess.output_tokens, sess.seconds, sess.stopped_reason
+                error = next((r["error"] for r in sess.rounds_log if r.get("error")), None)
+                rounds = sess.rounds
+            else:
+                res = await investigate(sid, provider, store=store, server=server, max_tool_calls=max_tool_calls)
+                report, citations, calls = res.report, res.citations, len(res.tool_calls)
+                tokens, seconds, stopped, error = res.input_tokens + res.output_tokens, res.seconds, res.stopped_reason, res.error
+                rounds = 1
+        row = score(case, report)
         row.update(
-            citations=res.citations or None,
-            tool_calls=len(res.tool_calls),
-            tokens=res.input_tokens + res.output_tokens,
-            seconds=res.seconds,
-            stopped=res.stopped_reason,
-            error=res.error,
+            citations=citations or None,
+            tool_calls=calls,
+            tokens=tokens,
+            seconds=seconds,
+            stopped=stopped,
+            error=error,
+            rounds=rounds,
         )
         rows.append(row)
 
@@ -160,6 +199,10 @@ def aggregate(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
         "root_txn": _mean([r["root"] for r in buggy]),
         "confidently_wrong": _mean([r["confidently_wrong"] for r in buggy]),
         "clean_false_alarm": _mean([r["false_alarm"] for r in clean]),
+        "top1_verified": _mean([r.get("top1_verified") for r in buggy]),
+        "wrong_verified": _mean([r.get("wrong_verified") for r in buggy]),
+        "sent_to_human": _mean([r.get("sent_to_human") for r in rows]),
+        "mean_rounds": _mean([r.get("rounds") for r in rows]),
         "citation_validity": (sum(c["valid"] for c in cites) / total_c) if total_c else None,
         "mean_tool_calls": _mean([r.get("tool_calls") for r in rows]),
         "mean_tokens": _mean([r.get("tokens") for r in rows]),
@@ -176,9 +219,7 @@ def _fmt(v, pct=True):
 
 
 def to_markdown(results: Dict[str, Dict[int, Dict[str, Any]]], config: Dict[str, Any]) -> str:
-    jitters = config["jitters"]
-    cols = [(m, j) for m in results for j in jitters]
-    head = " | ".join(f"{m} ({'exact' if j == 0 else f'jitter {j} ns'})" for m, j in cols)
+    methods = list(results)
     lines = [
         "# TraceLens Investigator agent benchmark",
         "",
@@ -187,10 +228,9 @@ def to_markdown(results: Dict[str, Dict[int, Dict[str, Any]]], config: Dict[str,
         "Generated by `python -m evals.agent_eval`.",
         "",
         "`fd-rule` guesses the mechanism from the first divergence alone. `rule-policy` drives the agent loop with a "
-        "script that runs every check; it is a reference, not a language model.",
-        "",
-        f"| Metric | {head} |",
-        "|---|" + "---|" * len(cols),
+        "script that runs every check; it is a reference, not a language model. `+verifier` puts the deterministic "
+        "Verifier behind the method: unverified answers are shown as unconfirmed and sent to a human, and agents get "
+        "one retry with the verifier's feedback. With the verifier, \"confidently wrong\" means wrong but verified.",
     ]
     metrics = [
         ("Top-1 mechanism", "top1", True),
@@ -198,14 +238,25 @@ def to_markdown(results: Dict[str, Dict[int, Dict[str, Any]]], config: Dict[str,
         ("Root transaction", "root_txn", True),
         ("Confidently wrong", "confidently_wrong", True),
         ("Clean false alarm", "clean_false_alarm", True),
+        ("Top-1 verified", "top1_verified", True),
+        ("Sent to human", "sent_to_human", True),
         ("Citation validity", "citation_validity", True),
         ("Report rate", "report_rate", True),
+        ("Mean rounds", "mean_rounds", False),
         ("Mean tool calls", "mean_tool_calls", False),
         ("Mean tokens", "mean_tokens", False),
         ("Mean seconds", "mean_seconds", False),
     ]
-    for title, key, pct in metrics:
-        lines.append(f"| {title} | " + " | ".join(_fmt(results[m][j][key], pct) for m, j in cols) + " |")
+    for j in config["jitters"]:
+        lines += [
+            "",
+            f"## {'Exact timestamps' if j == 0 else f'TLM timing jitter 0-{j} ns'}",
+            "",
+            "| Metric | " + " | ".join(methods) + " |",
+            "|---|" + "---|" * len(methods),
+        ]
+        for title, key, pct in metrics:
+            lines.append(f"| {title} | " + " | ".join(_fmt(results[m][j][key], pct) for m in methods) + " |")
     lines.append("")
     return "\n".join(lines)
 
@@ -224,16 +275,19 @@ def main() -> None:
     a = p.parse_args()
 
     jitters = [int(j) for j in a.jitter.split(",") if j.strip()]
-    methods = ["fd-rule", "rule-policy"] + ([f"agent:{a.provider}"] if a.provider else [])
+    methods = ["fd-rule", "fd-rule+verifier", "rule-policy"]
+    if a.provider:
+        methods += [f"agent:{a.provider}", f"agent:{a.provider}+verifier"]
     results: Dict[str, Dict[int, Dict[str, Any]]] = {m: {} for m in methods}
     n = 0
     for j in jitters:
         cases = build_cases(a.seeds, a.two_bug_seeds, a.clean, j)
         n = len(cases)
         for m in methods:
-            method = "llm" if m.startswith("agent:") else m
+            base, verify = m.split("+")[0], m.endswith("+verifier")
+            method = "llm" if base.startswith("agent:") else base
             results[m][j] = anyio.run(
-                run_profile, method, a.provider, a.model, cases, a.concurrency, a.max_tool_calls
+                run_profile, method, a.provider, a.model, cases, a.concurrency, a.max_tool_calls, verify
             )
 
     config = {

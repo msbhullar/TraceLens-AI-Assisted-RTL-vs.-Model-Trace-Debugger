@@ -49,6 +49,7 @@ backend/
   app/
     main.py                     FastAPI app, CORS, /health
     api/routes.py               POST /analyze: runs the whole pipeline
+    api/triage_routes.py        /scenarios, /triage, /triage/{id}/verdict
     api/schemas.py              request/response models
     models/events.py            TraceEvent and enums
     parser/log_parser.py        log text -> TraceEvents
@@ -65,10 +66,13 @@ backend/
   mcp_server/                   MCP server (python -m mcp_server)
   agents/                       Investigator agent (python -m agents)
     investigator.py             tool-calling loop over the MCP tools
+    verifier.py                 deterministic checks on every hypothesis
+    report.py                   Markdown triage report
+    triage.py                   investigate -> verify -> retry -> human review, verdict labels
     llm.py                      OpenAI / Anthropic providers behind one interface
     schemas.py                  TriageReport / Hypothesis / Evidence
     policy.py                   rule-based stand-in used by CI (not an LLM)
-  evals/                        benchmarks: run_eval.py, mechanism_eval.py
+  evals/                        benchmarks: run_eval.py, mechanism_eval.py, agent_eval.py
     results/                    latest measured results
   tests/                        pytest suite (runs offline)
 frontend/
@@ -210,24 +214,59 @@ python -m agents --demo STATE_SKIP --provider rule-policy    # no key: scripted 
 
 The Anthropic provider enables server-side refusal fallbacks, so a declined request is retried on a fallback model within the same call.
 
+## Verified triage: Verifier, report and human review
+
+The Investigator proposes; code decides. After the agent submits its report:
+
+1. **Verifier** (`agents/verifier.py`, no LLM): runs the deterministic check that matches each hypothesis's mechanism, confirms the claimed root transaction is one the check explains (and corrects it if not), and moves verified hypotheses to the top. A hypothesis with no matching check is marked as needing a human.
+2. **Retry**: if a check failed and none passed, the Investigator runs once more with the verifier's findings as feedback.
+3. **Report writer** (`agents/report.py`): a deterministic Markdown report with the root cause, verification status, hypotheses table, cited raw log lines, what's still unexplained, and where to look in the RTL.
+4. **Human checkpoint**: the session waits as `pending_review`. The engineer accepts, edits or rejects it, and each verdict is appended to `backend/data/labels.jsonl` (or `$TRACELENS_LABELS`) so real decisions can grow the eval set.
+
+```bash
+cd backend && uvicorn app.main:app --reload
+curl -s localhost:8000/scenarios -H 'content-type: application/json' \
+  -d '{"demo": {"mechanisms": ["STATE_SKIP"], "seed": 3}}'                 # -> scenario_id
+curl -s localhost:8000/triage -H 'content-type: application/json' \
+  -d '{"scenario_id": "s_...", "provider": "rule-policy"}'                  # or openai / anthropic
+curl -s localhost:8000/triage/t_.../verdict -H 'content-type: application/json' \
+  -d '{"verdict": "accept"}'
+```
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /scenarios` | analyze `rtl_log` + `tlm_log`, or build a `demo`; returns the summary and `scenario_id` |
+| `GET /scenarios/{id}` | summary of a stored scenario |
+| `POST /triage` | Investigator, Verifier and retry; returns the session and its Markdown report |
+| `GET /triage/{id}` | the session and report |
+| `POST /triage/{id}/verdict` | `accept`, `edit` (with `mechanism` and/or `root_txn_id`) or `reject` |
+
 ### Agent benchmark
 
 ```bash
 cd backend
 python -m evals.agent_eval                                        # references only, no key
-python -m evals.agent_eval --provider openai --out evals/results   # adds the agent (paid API calls)
+python -m evals.agent_eval --provider openai --out evals/results   # adds the agent, with and without the verifier (paid API calls)
 ```
 
-Reference results without an LLM ([report](backend/evals/results/agent_references.md)), 33 scenarios per profile:
+Reference results without an LLM ([report](backend/evals/results/agent_references.md)), 33 scenarios per profile. With the verifier, "confidently wrong" means the top answer is wrong **and** passed a check; an unverified answer is shown as unconfirmed and sent to a human instead.
 
-| Metric | First-divergence rule, exact | First-divergence rule, jitter 150 ns | Run every check, exact | Run every check, jitter 150 ns |
-|---|---|---|---|---|
-| Top-1 mechanism | 69.0% | 13.8% | 100.0% | 100.0% |
-| Root transaction | 100.0% | 0.0% | 100.0% | 100.0% |
-| Confidently wrong | 31.0% | 86.2% | 0.0% | 0.0% |
-| Clean false alarm | 0.0% | 100.0% | 0.0% | 0.0% |
+| Metric | First-divergence rule | + Verifier | Run every check |
+|---|---|---|---|
+| **Exact timestamps** | | | |
+| Top-1 mechanism | 69.0% | 69.0% | 100.0% |
+| Root transaction | 100.0% | 100.0% | 100.0% |
+| Confidently wrong | 31.0% | 0.0% | 0.0% |
+| Clean false alarm | 0.0% | 0.0% | 0.0% |
+| Sent to human | | 12.1% | |
+| **TLM jitter 0-150 ns** | | | |
+| Top-1 mechanism | 13.8% | 13.8% | 100.0% |
+| Root transaction | 0.0% | 13.8% | 100.0% |
+| Confidently wrong | 86.2% | 0.0% | 0.0% |
+| Clean false alarm | 100.0% | 0.0% | 0.0% |
+| Sent to human | | 75.8% | |
 
-Guessing the cause from the first divergence alone breaks down under timing noise. Running every check is perfect here because the check library matches the synthetic bug set exactly; it is an upper reference, not something that carries over to unknown bugs. The LLM agent's numbers go in this table once it has been run with an API key.
+The verifier can't make a weak guesser smarter, but it stops it from being confidently wrong: under timing noise, confident errors drop from 86% to 0% and the uncertain cases go to a human instead. Running every check is perfect here because the check library matches the synthetic bug set exactly; it is an upper reference, not something that carries over to unknown bugs. The LLM agent's numbers go in this table once it has been run with an API key.
 
 ---
 
@@ -330,7 +369,7 @@ The suite runs fully offline; the LLM call is mocked.
 2. **Bug mechanisms and tool layer** (done): mechanism generator and benchmark, scenario store, queries, deterministic checks.
 3. **MCP server** (done): the engine, queries and checks as MCP tools for Claude Desktop/Code and other MCP clients.
 4. **Investigator agent** (done): OpenAI/Claude agent over the MCP tools with structured, citation-checked hypotheses and a benchmark.
-5. Verifier with deterministic checks, human accept/reject and report writer.
+5. **Verifier, report and human review** (done): every hypothesis checked in code, retry with feedback, Markdown report, accept/edit/reject saved as labels.
 6. Dashboard upgrade: side-by-side trace view and triage panel.
 7. Batch mode: cluster failures across a regression run by root cause.
 8. Trace from real open-source RTL (Verilator + cocotb) against a Python reference model.

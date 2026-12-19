@@ -122,8 +122,12 @@ async def investigate(
     store: Optional[ScenarioStore] = None,
     server: Optional[MCPServer] = None,
     max_tool_calls: int = DEFAULT_MAX_TOOL_CALLS,
+    feedback: Optional[str] = None,
 ) -> TriageResult:
-    """Run the Investigator on a scenario already in `store`."""
+    """
+    Run the Investigator on a scenario already in `store`. `feedback` carries
+    the verifier's findings from a previous round, if any.
+    """
     store = store or default_store
     server = server or build_server(store)
     result = TriageResult(scenario_id, provider.name, provider.model, None, "no_report")
@@ -133,7 +137,8 @@ async def investigate(
         {
             "role": "user",
             "content": f"Triage TraceLens scenario {scenario_id}. You may use up to "
-            f"{max_tool_calls} tool calls before you must submit_report.",
+            f"{max_tool_calls} tool calls before you must submit_report."
+            + (f"\n\nA previous attempt was checked by the verifier:\n{feedback}" if feedback else ""),
         }
     ]
     nudged = False
